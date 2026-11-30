@@ -24,7 +24,9 @@ public class CommonProxy {
     }
 
     // postInit "Handle interaction with other mods, complete your setup based on this." (Remove if not needed)
-    public void postInit(FMLPostInitializationEvent event) {}
+    public void postInit(FMLPostInitializationEvent event) {
+        MachineLoader.registerGlassLangKey();
+    }
 
     public void loadComplete(FMLLoadCompleteEvent event) {
         RecipesLoader.RegisterRecipes();

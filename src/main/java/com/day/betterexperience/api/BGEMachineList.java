@@ -1,5 +1,6 @@
 package com.day.betterexperience.api;
 
+import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
 public enum BGEMachineList {
@@ -31,7 +32,8 @@ public enum BGEMachineList {
     CellDestroyerMixerHV,
     CellDestroyerMixerEV,
     LargeSteamHatch,
-    FixedDistillationTower;
+    FixedDistillationTower,
+    SuperWoodGlass;
 
     private ItemStack stack;
 
@@ -54,5 +56,9 @@ public enum BGEMachineList {
         ItemStack result = stack.copy();
         result.stackSize = amount;
         return result;
+    }
+
+    public Block getBlock() {
+        return Block.getBlockFromItem(get(1).getItem());
     }
 }

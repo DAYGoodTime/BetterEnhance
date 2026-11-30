@@ -1,8 +1,12 @@
 package com.day.betterexperience.registry;
 
+import java.util.List;
+
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
 import com.day.betterexperience.api.BGEMachineList;
+import com.day.betterexperience.common.block.SuperWoodGlass;
 import com.day.betterexperience.common.machine.hatch.LargeSteamHatch;
 import com.day.betterexperience.common.machine.hatch.MEOutputAssembly;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTNetherInterface;
@@ -18,7 +22,10 @@ import com.day.betterexperience.common.machine.singleblock.SteamLatexSteel;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Optional;
+import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.api.enums.GTValues;
+import gregtech.api.enums.VoltageIndex;
+import gregtech.api.util.GlassTier;
 
 public class MachineLoader {
 
@@ -117,6 +124,18 @@ public class MachineLoader {
                 "betterexperience.fixed_distillation_tower",
                 StatCollector.translateToLocal("betterexperience.machine.fixed_distillation_tower.name"))
                     .getStackForm(1));
+        // Super Wood Glass
+        SuperWoodGlass glass = new SuperWoodGlass();
+        GameRegistry.registerBlock(glass, "max_glass");
+        GlassTier.addCustomGlass(glass, 0, VoltageIndex.MAX, 3);
+        BGEMachineList.SuperWoodGlass.set(new ItemStack(glass));
+    }
+
+    public static void registerGlassLangKey() {
+        List<String> tierLangKeys = GlassTier.getTierLangKeys();
+        if (tierLangKeys.size() == VoltageIndex.MAX) {
+            tierLangKeys.add("betterexperience.block.max_glass.structure");
+        }
     }
 
     @Optional.Method(modid = "TwistSpaceTechnology")

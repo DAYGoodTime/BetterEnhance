@@ -1,4 +1,6 @@
 betterxeperience.config.general=General
+tile.betterexperience.max_glass.name=Super Wood Glass
+betterexperience.block.max_glass.structure=Any MAX Glass
 betterexperience.machine.fixed_distillation_tower.name=Fixed Distillation Tower
 betterexperience.machine.fixed_distillation_tower.type=Distillation Tower / Distillery
 betterexperience.machine.fixed_distillation_tower.mode.tower=Distillation Tower Mode

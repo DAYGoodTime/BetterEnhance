@@ -128,6 +128,7 @@ public final class CraftingRecipe implements ModRecipeLoader {
         registerLatexRecipes();
         registerMEOutputAssemblyRecipe();
         registerFixedDistillationTowerRecipe();
+        MaxGlassRecipe.register();
     }
 
     @Override
