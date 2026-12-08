@@ -18,6 +18,8 @@
 
 ## 第三方参考
 
+不应随意新增 GTNL 知识、研究笔记或参考资料，也不要每实现一个特性就在参考资料中追加引用。开发时按需查阅参考代码即可；只有用户明确要求，或确有需要长期保留、可复用的知识时，才补充相关文档。不要自动把本次检索路径、API 核对过程和实现经过写入知识库或参考索引。
+
 - [第三方参考总索引](wiki/references/README.md)
 - [GT-Not-Leisure 本地代码参考索引](wiki/references/GT-Not-Leisure参考索引.md)：[长整型输入消耗](wiki/references/GT-Not-Leisure参考索引.md#长整型输入消耗)、[GT 原生长整型并行产出与拆栈](wiki/references/GT-Not-Leisure参考索引.md#长整型并行产出)
 - [GTNL 多方块组织与多批燃料](wiki/references/GTNL多方块组织与多批燃料.md)

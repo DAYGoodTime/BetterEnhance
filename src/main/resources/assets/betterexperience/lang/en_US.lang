@@ -100,3 +100,15 @@ betterexperience.machine.me_output_assembly.fluid_cache.cell=Fluid storage cell 
 betterexperience.machine.me_output_assembly.item_cache.empty=No cached items
 betterexperience.machine.me_output_assembly.item_cache.cell=Item storage cell - cached item types: %s
 betterexperience.machine.me_output_assembly.item_cache.more=Additional item types: %s
+
+betterexperience.machine.configurable_wireless_energy_hatch.name=Configurable Wireless Energy Hatch
+betterexperience.gui.configurable_wireless_energy_hatch.slot=Source energy hatch
+betterexperience.gui.configurable_wireless_energy_hatch.slot_tip=Insert one energy, laser target, or wireless hatch; DEBUG removes the cap
+betterexperience.gui.configurable_wireless_energy_hatch.unlimited=Cap: Unlimited (DEBUG)
+betterexperience.gui.configurable_wireless_energy_hatch.cap=Power cap: %s EU/t
+betterexperience.gui.configurable_wireless_energy_hatch.buffer=Buffer: %s EU
+betterexperience.gui.configurable_wireless_energy_hatch.refill_interval=Refill interval: %s ticks
+betterexperience.gui.configurable_wireless_energy_hatch.refill_debug=Refill interval: 1 tick (DEBUG)
+betterexperience.gui.configurable_wireless_energy_hatch.tier_tip=Voltage = 2 × 4^level; level 1 = ULV (8 EU/t)
+betterexperience.gui.configurable_wireless_energy_hatch.tier_button=Left click: increase level; right click: decrease level
+betterexperience.gui.configurable_wireless_energy_hatch.amp_button=Left click: double amperage; right click: halve amperage

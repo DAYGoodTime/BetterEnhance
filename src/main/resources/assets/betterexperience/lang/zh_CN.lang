@@ -100,3 +100,15 @@ betterexperience.machine.me_output_assembly.fluid_cache.cell=流体存储元件�
 betterexperience.machine.me_output_assembly.item_cache.empty=物品缓存为空
 betterexperience.machine.me_output_assembly.item_cache.cell=物品存储元件缓存（%s 类）：
 betterexperience.machine.me_output_assembly.item_cache.more=另有 %s 类物品未显示
+
+betterexperience.machine.configurable_wireless_energy_hatch.name=可配置无线能源仓
+betterexperience.gui.configurable_wireless_energy_hatch.slot=宿主能源仓
+betterexperience.gui.configurable_wireless_energy_hatch.slot_tip=放入一个能源仓、激光靶仓或无线能源仓；DEBUG 能源仓不限制功率
+betterexperience.gui.configurable_wireless_energy_hatch.unlimited=功率上限：无限制（DEBUG）
+betterexperience.gui.configurable_wireless_energy_hatch.cap=功率上限：%s EU/t
+betterexperience.gui.configurable_wireless_energy_hatch.buffer=缓存容量：%s EU
+betterexperience.gui.configurable_wireless_energy_hatch.refill_interval=充能周期：%s tick
+betterexperience.gui.configurable_wireless_energy_hatch.refill_debug=充能周期：1 tick（DEBUG）
+betterexperience.gui.configurable_wireless_energy_hatch.tier_tip=电压 = 2 × 4^等级；等级 1 对应 ULV（8 EU/t）
+betterexperience.gui.configurable_wireless_energy_hatch.tier_button=左键提升一级；右键降低一级
+betterexperience.gui.configurable_wireless_energy_hatch.amp_button=左键电流翻倍；右键电流减半

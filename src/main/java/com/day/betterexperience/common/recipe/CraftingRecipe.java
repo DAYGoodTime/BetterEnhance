@@ -2,6 +2,7 @@ package com.day.betterexperience.common.recipe;
 
 import static gregtech.api.enums.TierEU.RECIPE_HV;
 import static gregtech.api.enums.TierEU.RECIPE_LuV;
+import static gregtech.api.enums.TierEU.RECIPE_UEV;
 import static gregtech.api.enums.TierEU.RECIPE_UHV;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 
@@ -128,6 +129,7 @@ public final class CraftingRecipe implements ModRecipeLoader {
         registerLatexRecipes();
         registerMEOutputAssemblyRecipe();
         registerFixedDistillationTowerRecipe();
+        registerConfigurableWirelessEnergyHatchRecipe();
         MaxGlassRecipe.register();
     }
 
@@ -243,6 +245,21 @@ public final class CraftingRecipe implements ModRecipeLoader {
             .fluidInputs(Materials.SolderingAlloy.getMolten(576))
             .duration(30 * SECONDS)
             .eut(RECIPE_LuV)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+
+    private static void registerConfigurableWirelessEnergyHatchRecipe() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Hatch_AutoMaintenance.get(64),
+                ItemList.Field_Generator_UEV.get(4),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.UIV, 8),
+                ItemList.Casing_UEV.get(1),
+                ItemList.Cover_Screen.get(2),
+                GTUtility.getIntegratedCircuit(2))
+            .itemOutputs(BGEMachineList.ConfigurableWirelessEnergyHatch.get(1))
+            .duration(30 * SECONDS)
+            .eut(RECIPE_UEV)
             .addTo(RecipeMaps.assemblerRecipes);
     }
 

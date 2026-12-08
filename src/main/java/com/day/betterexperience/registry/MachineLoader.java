@@ -7,6 +7,7 @@ import net.minecraft.util.StatCollector;
 
 import com.day.betterexperience.api.BGEMachineList;
 import com.day.betterexperience.common.block.SuperWoodGlass;
+import com.day.betterexperience.common.machine.hatch.ConfigurableWirelessEnergyHatch;
 import com.day.betterexperience.common.machine.hatch.LargeSteamHatch;
 import com.day.betterexperience.common.machine.hatch.MEOutputAssembly;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTNetherInterface;
@@ -123,6 +124,13 @@ public class MachineLoader {
                 id++,
                 "betterexperience.fixed_distillation_tower",
                 StatCollector.translateToLocal("betterexperience.machine.fixed_distillation_tower.name"))
+                    .getStackForm(1));
+        // ConfigurableWirelessEnergyHatch (32228)
+        BGEMachineList.ConfigurableWirelessEnergyHatch.set(
+            new ConfigurableWirelessEnergyHatch(
+                32228,
+                "betterexperience.configurable_wireless_energy_hatch",
+                StatCollector.translateToLocal("betterexperience.machine.configurable_wireless_energy_hatch.name"))
                     .getStackForm(1));
         // Super Wood Glass
         SuperWoodGlass glass = new SuperWoodGlass();

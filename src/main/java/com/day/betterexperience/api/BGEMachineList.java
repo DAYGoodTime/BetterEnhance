@@ -33,7 +33,8 @@ public enum BGEMachineList {
     CellDestroyerMixerEV,
     LargeSteamHatch,
     FixedDistillationTower,
-    SuperWoodGlass;
+    SuperWoodGlass,
+    ConfigurableWirelessEnergyHatch;
 
     private ItemStack stack;
 
