@@ -4,7 +4,7 @@ import net.minecraft.util.EnumChatFormatting;
 
 import com.day.betterexperience.api.BGEMachineList;
 import com.day.betterexperience.client.render.MaxGlassRenderer;
-import com.day.betterexperience.common.block.SuperWoodGlass;
+import com.day.betterexperience.common.block.MaxGlass;
 import com.gtnewhorizon.gtnhlib.util.AnimatedTooltipHandler;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -14,7 +14,10 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
-        MaxGlassRenderer.register((SuperWoodGlass) BGEMachineList.SuperWoodGlass.getBlock());
+        MaxGlassRenderer.register((MaxGlass) BGEMachineList.MaxGlass.getBlock());
+        AnimatedTooltipHandler.addItemTooltip(
+            BGEMachineList.MaxGlass.get(1),
+            AnimatedTooltipHandler.translatedText("betterexperience.block.max_glass.tooltip"));
         for (BGEMachineList entry : BGEMachineList.values()) {
             if (!entry.isRegistered()) continue;
             if (entry == BGEMachineList.BetterTSTNetherInterface

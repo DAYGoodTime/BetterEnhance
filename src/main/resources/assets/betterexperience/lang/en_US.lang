@@ -1,5 +1,6 @@
 betterxeperience.config.general=General
-tile.betterexperience.max_glass.name=Super Wood Glass
+tile.betterexperience.max_glass.name=Plentiful, Pretty, Lag-Free MAX-Tier Glass
+betterexperience.block.max_glass.tooltip=Why does glass have to cost so much?
 betterexperience.block.max_glass.structure=Any MAX Glass
 betterexperience.machine.fixed_distillation_tower.name=Fixed Distillation Tower
 betterexperience.machine.fixed_distillation_tower.type=Distillation Tower / Distillery

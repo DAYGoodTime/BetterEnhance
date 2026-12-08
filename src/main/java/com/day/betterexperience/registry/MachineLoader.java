@@ -6,7 +6,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
 import com.day.betterexperience.api.BGEMachineList;
-import com.day.betterexperience.common.block.SuperWoodGlass;
+import com.day.betterexperience.common.block.MaxGlass;
 import com.day.betterexperience.common.machine.hatch.ConfigurableWirelessEnergyHatch;
 import com.day.betterexperience.common.machine.hatch.LargeSteamHatch;
 import com.day.betterexperience.common.machine.hatch.MEOutputAssembly;
@@ -132,11 +132,10 @@ public class MachineLoader {
                 "betterexperience.configurable_wireless_energy_hatch",
                 StatCollector.translateToLocal("betterexperience.machine.configurable_wireless_energy_hatch.name"))
                     .getStackForm(1));
-        // Super Wood Glass
-        SuperWoodGlass glass = new SuperWoodGlass();
+        MaxGlass glass = new MaxGlass();
         GameRegistry.registerBlock(glass, "max_glass");
         GlassTier.addCustomGlass(glass, 0, VoltageIndex.MAX, 3);
-        BGEMachineList.SuperWoodGlass.set(new ItemStack(glass));
+        BGEMachineList.MaxGlass.set(new ItemStack(glass));
     }
 
     public static void registerGlassLangKey() {

@@ -12,6 +12,8 @@ import com.day.betterexperience.BetterGTExperience;
 import com.day.betterexperience.api.BGEMachineList;
 
 import cpw.mods.fml.common.registry.GameRegistry;
+import gregtech.api.enums.Mods;
+import gregtech.api.util.GTModHandler;
 
 final class MaxGlassRecipe extends ShapedRecipes {
 
@@ -19,26 +21,31 @@ final class MaxGlassRecipe extends ShapedRecipes {
     private static final int CENTER = 4;
     private static final int WOOL_COLORS = 16;
 
-    private MaxGlassRecipe() {
-        super(3, 3, exampleIngredients(), BGEMachineList.SuperWoodGlass.get(1));
+    private final ItemStack clearGlass;
+
+    private MaxGlassRecipe(ItemStack clearGlass) {
+        super(3, 3, exampleIngredients(clearGlass), BGEMachineList.MaxGlass.get(1));
+        this.clearGlass = clearGlass;
     }
 
     static void register() {
+        ItemStack clearGlass = GTModHandler.getModItem(Mods.TinkerConstruct.ID, "GlassBlock", 1, 0);
+        if (clearGlass == null) return;
+
         RecipeSorter.register(
             BetterGTExperience.MODID + ":max_glass",
             MaxGlassRecipe.class,
             RecipeSorter.Category.SHAPED,
             "after:minecraft:shaped before:minecraft:shapeless");
-        GameRegistry.addRecipe(new MaxGlassRecipe());
+        GameRegistry.addRecipe(new MaxGlassRecipe(clearGlass));
     }
 
-    private static ItemStack[] exampleIngredients() {
+    private static ItemStack[] exampleIngredients(ItemStack clearGlass) {
         // Show a valid set of colors in recipe viewers. Matching accepts any eight distinct colors.
         ItemStack[] ingredients = new ItemStack[GRID_SIZE];
         int color = 0;
         for (int slot = 0; slot < GRID_SIZE; slot++) {
-            ingredients[slot] = slot == CENTER ? new ItemStack(Blocks.iron_block)
-                : new ItemStack(Blocks.wool, 1, color++);
+            ingredients[slot] = slot == CENTER ? clearGlass.copy() : new ItemStack(Blocks.wool, 1, color++);
         }
         return ingredients;
     }
@@ -47,10 +54,8 @@ final class MaxGlassRecipe extends ShapedRecipes {
     public boolean matches(InventoryCrafting inventory, World world) {
         if (inventory.getSizeInventory() != GRID_SIZE) return false;
 
-        ItemStack iron = inventory.getStackInRowAndColumn(1, 1);
-        if (iron == null || iron.getItem() != Item.getItemFromBlock(Blocks.iron_block) || iron.getItemDamage() != 0) {
-            return false;
-        }
+        ItemStack center = inventory.getStackInRowAndColumn(1, 1);
+        if (center == null || !clearGlass.isItemEqual(center)) return false;
 
         Item wool = Item.getItemFromBlock(Blocks.wool);
         boolean[] colorsUsed = new boolean[WOOL_COLORS];

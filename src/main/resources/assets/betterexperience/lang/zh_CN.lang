@@ -1,5 +1,6 @@
 betterexperience.config.general=通用配置
-tile.betterexperience.max_glass.name=羊毛超级玻璃
+tile.betterexperience.max_glass.name=量大管饱好看不卡MAX等级玻璃
+betterexperience.block.max_glass.tooltip=玻璃要那么贵干嘛
 betterexperience.block.max_glass.structure=任意 MAX 级玻璃
 betterexperience.machine.fixed_distillation_tower.name=懒人蒸馏塔
 betterexperience.machine.fixed_distillation_tower.type=蒸馏塔／蒸馏室

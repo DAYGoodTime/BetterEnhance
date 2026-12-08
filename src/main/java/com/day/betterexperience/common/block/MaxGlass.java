@@ -7,12 +7,12 @@ import net.minecraft.creativetab.CreativeTabs;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public final class SuperWoodGlass extends BlockBreakable {
+public final class MaxGlass extends BlockBreakable {
 
     private int renderId;
 
-    public SuperWoodGlass() {
-        super("bartworks:TranscendentallyReinforcedBoronSilicateGlassBlock", Material.glass, false);
+    public MaxGlass() {
+        super("betterexperience:max_glass", Material.glass, false);
         setBlockName("betterexperience.max_glass");
         setHardness(0.3F);
         setLightOpacity(0);
