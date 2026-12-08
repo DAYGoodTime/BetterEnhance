@@ -322,7 +322,10 @@ public class ConfigurableWirelessEnergyHatch extends MTEHatchEnergy implements I
     @Override
     public ITexture[] getTexture(IGregTechTileEntity tile, ForgeDirection side, ForgeDirection facing, int colorIndex,
         boolean active, boolean redstone) {
-        ITexture base = Textures.BlockIcons.MACHINE_CASINGS[VoltageIndex.MAX][colorIndex + 1];
+        ITexture base = getCasingTexture();
+        if (base == null) {
+            base = Textures.BlockIcons.MACHINE_CASINGS[VoltageIndex.MAX][colorIndex + 1];
+        }
         return side == facing ? getTexturesActive(base) : new ITexture[] { base };
     }
 
