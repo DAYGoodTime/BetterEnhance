@@ -13,6 +13,7 @@ import com.day.betterexperience.common.machine.hatch.MEOutputAssembly;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTNetherInterface;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTPreciseHighEnergyPhotonicQuantumMaster;
 import com.day.betterexperience.common.machine.multiblock.FixedDistillationTower;
+import com.day.betterexperience.common.machine.multiblock.MegaLatex;
 import com.day.betterexperience.common.machine.multiblock.SteamIndustrialElectrolyzer;
 import com.day.betterexperience.common.machine.singleblock.CellDestroyerElectrolyzer;
 import com.day.betterexperience.common.machine.singleblock.CellDestroyerMixer;
@@ -125,13 +126,18 @@ public class MachineLoader {
                 "betterexperience.fixed_distillation_tower",
                 StatCollector.translateToLocal("betterexperience.machine.fixed_distillation_tower.name"))
                     .getStackForm(1));
-        // ConfigurableWirelessEnergyHatch (32228)
+        // ConfigurableWirelessEnergyHatch
         BGEMachineList.ConfigurableWirelessEnergyHatch.set(
             new ConfigurableWirelessEnergyHatch(
-                32228,
+                id++,
                 "betterexperience.configurable_wireless_energy_hatch",
                 StatCollector.translateToLocal("betterexperience.machine.configurable_wireless_energy_hatch.name"))
                     .getStackForm(1));
+        BGEMachineList.MegaLatex.set(
+            new MegaLatex(
+                id++,
+                "betterexperience.mega_latex",
+                StatCollector.translateToLocal("betterexperience.machine.mega_latex.name")).getStackForm(1));
         MaxGlass glass = new MaxGlass();
         GameRegistry.registerBlock(glass, "max_glass");
         GlassTier.addCustomGlass(glass, 0, VoltageIndex.MAX, 3);

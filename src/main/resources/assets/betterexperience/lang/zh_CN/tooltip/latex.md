@@ -3,5 +3,6 @@
 {hr}
 {lang-eval:{var:speedKey}:{color_speed:{var:speedBonus}%}}
 {lang-eval:{var:usageKey}:{color_efficiency:{var:usage}%}}
+熔融橡胶用量{dark_green:减半}
 {hr}
 {dark_aqua:记得做好防护！}

@@ -34,7 +34,8 @@ public enum BGEMachineList {
     LargeSteamHatch,
     FixedDistillationTower,
     MaxGlass,
-    ConfigurableWirelessEnergyHatch;
+    ConfigurableWirelessEnergyHatch,
+    MegaLatex;
 
     private ItemStack stack;
 

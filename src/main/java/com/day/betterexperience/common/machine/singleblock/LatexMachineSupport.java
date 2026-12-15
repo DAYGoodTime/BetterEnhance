@@ -6,6 +6,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.cleanroommc.modularui.api.drawable.IDrawable;
 import com.day.betterexperience.BetterGTExperience;
+import com.day.betterexperience.common.recipe.LatexRecipes;
 
 import gregtech.api.enums.Textures;
 import gregtech.api.enums.TieredVariant;
@@ -41,7 +42,9 @@ public final class LatexMachineSupport {
                     "speedBonus",
                     Math.round((1 / DURATION_MULTIPLIER - 1) * 100),
                     "usage",
-                    Math.round(ENERGY_MULTIPLIER * 100)))
+                    Math.round(ENERGY_MULTIPLIER * 100),
+                    "dielectricCircuit",
+                    LatexRecipes.DIELECTRIC_CIRCUIT))
             .toArray(new String[0]);
     }
 

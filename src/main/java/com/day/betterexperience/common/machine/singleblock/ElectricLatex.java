@@ -1,5 +1,8 @@
 package com.day.betterexperience.common.machine.singleblock;
 
+import com.cleanroommc.modularui.api.drawable.IDrawable;
+import com.day.betterexperience.common.recipe.LatexRecipes;
+
 import gregtech.api.enums.SoundResource;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
@@ -8,7 +11,6 @@ import gregtech.api.metatileentity.implementations.MTEBasicMachineWithRecipe;
 import gregtech.api.objects.overclockdescriber.EUOverclockDescriber;
 import gregtech.api.objects.overclockdescriber.OverclockDescriber;
 import gregtech.api.recipe.BasicUIProperties;
-import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.OverclockCalculator;
 
@@ -21,7 +23,7 @@ public class ElectricLatex extends MTEBasicMachineWithRecipe {
             regionalName,
             tier,
             new String[0],
-            RecipeMaps.cableRecipes,
+            LatexRecipes.RECIPES,
             6,
             1,
             true,
@@ -37,13 +39,13 @@ public class ElectricLatex extends MTEBasicMachineWithRecipe {
             name,
             tier,
             new String[0],
-            RecipeMaps.cableRecipes,
+            LatexRecipes.RECIPES,
             6,
             1,
             true,
             false,
             getCapacityForTier(tier),
-            RecipeMaps.cableRecipes.getAmperage(),
+            LatexRecipes.RECIPES.getAmperage(),
             textures,
             SoundResource.GTCEU_LOOP_ASSEMBLER,
             SpecialEffects.NONE);
@@ -75,6 +77,8 @@ public class ElectricLatex extends MTEBasicMachineWithRecipe {
 
     @Override
     protected BasicUIProperties getUIProperties() {
-        return LatexMachineSupport.getElectricUIProperties(super.getUIProperties());
+        return super.getUIProperties().toBuilder()
+            .slotOverlaysMUI2((index, isFluid, isOutput, isSpecial) -> IDrawable.EMPTY)
+            .build();
     }
 }

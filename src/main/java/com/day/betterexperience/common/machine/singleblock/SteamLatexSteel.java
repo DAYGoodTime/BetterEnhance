@@ -10,6 +10,7 @@ import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.day.betterexperience.client.gui.SteamLatexGui;
+import com.day.betterexperience.common.recipe.LatexRecipes;
 
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.TieredVariant;
@@ -20,7 +21,6 @@ import gregtech.api.metatileentity.implementations.MTEBasicMachineSteel;
 import gregtech.api.objects.overclockdescriber.OverclockDescriber;
 import gregtech.api.recipe.BasicUIProperties;
 import gregtech.api.recipe.RecipeMap;
-import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTRecipe;
 
@@ -51,7 +51,12 @@ public class SteamLatexSteel extends MTEBasicMachineSteel {
 
     @Override
     public RecipeMap<?> getRecipeMap() {
-        return RecipeMaps.cableRecipes;
+        return LatexRecipes.RECIPES;
+    }
+
+    @Override
+    public boolean allowSelectCircuit() {
+        return true;
     }
 
     @Override
