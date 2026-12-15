@@ -152,7 +152,7 @@ public class MachineLoader {
                     id,
                     "betterexperience.mega_industrial_chisel",
                     StatCollector.translateToLocal("betterexperience.machine.mega_industrial_chisel.name"))
-                    .getStackForm(1));
+                        .getStackForm(1));
         }
     }
 

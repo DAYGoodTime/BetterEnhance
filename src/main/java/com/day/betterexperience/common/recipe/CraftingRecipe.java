@@ -4,6 +4,7 @@ import static gregtech.api.enums.TierEU.RECIPE_HV;
 import static gregtech.api.enums.TierEU.RECIPE_LuV;
 import static gregtech.api.enums.TierEU.RECIPE_UEV;
 import static gregtech.api.enums.TierEU.RECIPE_UHV;
+import static gregtech.api.util.GTRecipeBuilder.INGOTS;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 
 import net.minecraft.init.Blocks;
@@ -127,6 +128,10 @@ public final class CraftingRecipe implements ModRecipeLoader {
                 ItemList.Machine_EV_Electrolyzer, 'C', OrePrefixes.circuit.get(Materials.EV), 'W',
                 OrePrefixes.cableGt16.get(Materials.Aluminium) });
         registerLatexRecipes();
+        registerMegaLatexRecipe();
+        if (BGEMachineList.MegaIndustrialChisel.isRegistered()) {
+            registerMegaIndustrialChiselRecipe();
+        }
         registerMEOutputAssemblyRecipe();
         registerFixedDistillationTowerRecipe();
         registerConfigurableWirelessEnergyHatchRecipe();
@@ -233,6 +238,37 @@ public final class CraftingRecipe implements ModRecipeLoader {
             new Object[] { "SPS", "CMC", "SPS", 'S',
                 GTOreDictUnificator.get(OrePrefixes.plateDense, Materials.Polybenzimidazole, 1), 'P',
                 ItemList.Electric_Pump_UEV, 'C', OrePrefixes.circuit.get(Materials.UEV), 'M', ItemList.Casing_UEV });
+    }
+
+    private static void registerMegaLatexRecipe() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.LATEX.get(3),
+                BGEMachineList.LatexIV.get(12),
+                ItemList.Electric_Pump_LuV.get(6),
+                ItemList.Conveyor_Module_LuV.get(3),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.ZPM, 6))
+            .itemOutputs(BGEMachineList.MegaLatex.get(1))
+            .fluidInputs(Materials.Polybenzimidazole.getMolten(24 * INGOTS))
+            .duration(60 * SECONDS)
+            .eut(RECIPE_LuV)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+
+    private static void registerMegaIndustrialChiselRecipe() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.IndustrialPrinter.get(2),
+                GregtechItemList.ChiselBus_HV.get(2),
+                ItemList.Sensor_LuV.get(2),
+                ItemList.Robot_Arm_LuV.get(4),
+                ItemList.Conveyor_Module_LuV.get(4),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.ZPM, 4))
+            .itemOutputs(BGEMachineList.MegaIndustrialChisel.get(1))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(16 * INGOTS))
+            .duration(60 * SECONDS)
+            .eut(RECIPE_LuV)
+            .addTo(RecipeMaps.assemblerRecipes);
     }
 
     private static void registerFixedDistillationTowerRecipe() {
