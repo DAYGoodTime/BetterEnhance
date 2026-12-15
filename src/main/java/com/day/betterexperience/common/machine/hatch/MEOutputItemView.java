@@ -5,6 +5,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import appeng.api.AEApi;
 import appeng.api.config.Actionable;
@@ -296,6 +297,22 @@ public final class MEOutputItemView implements IOutputBus, MTEHatchOutputMEBase.
     @Override
     public String getDisableKey() {
         return "GT5U.hatch.item.filter.disable";
+    }
+
+    @Override
+    public @NotNull String getTypePrefix() {
+        return "item";
+    }
+
+    @Override
+    public @NotNull String getUnitSuffix() {
+        return "";
+    }
+
+    @Override
+    public @Nullable String getLocalizedName(NBTTagCompound tag) {
+        ItemStack stack = ItemStack.loadItemStackFromNBT(tag);
+        return stack == null ? null : stack.getDisplayName();
     }
 
     @Override

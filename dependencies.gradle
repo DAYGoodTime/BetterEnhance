@@ -36,7 +36,7 @@
 dependencies {
     elytraModpackVersion {
         // 在这配置的gtnh版本 用于自动拉取依赖版本
-        gtnhVersion = "2.9.0"
+        gtnhVersion = "2.9.3"
         // 是否不缓存拉取的依赖清单文件
         manifestNoCache = false
         // 是否自动为输出的jar添加 `gtnhVersion` 后缀
@@ -55,12 +55,15 @@ dependencies {
     implementation(gtnhDev("waila"))
 
     // 可选 TST 集成：需要编译和开发运行，但不发布为强制依赖。
-    devOnlyNonPublishable("com.github.Nxer:Twist-Space-Technology-Mod:0.8.2:dev")
+    devOnlyNonPublishable("com.github.Nxer:Twist-Space-Technology-Mod:0.8.5:dev")
 
     // GTNH：开发整合包内容、配方材料和传递兼容，不发布为本项目依赖。
     runtimeOnlyNonPublishable(gtnhDev("AppleCore"))
     runtimeOnlyNonPublishable(gtnhDev("Avaritia"))
     runtimeOnlyNonPublishable(gtnhDev("Avaritiaddons"))
+    runtimeOnlyNonPublishable(gtnhDev("Eternal-Singularity"))
+    runtimeOnlyNonPublishable(gtnhDev("Hardcore-Ender-Expansion"))
+    runtimeOnlyNonPublishable(gtnhDev("Railcraft"))
     runtimeOnlyNonPublishable(gtnhDev("bdlib"))
     // CropsNH 的 post-init 兼容处理器即使未安装魔杖模组仍会解析其 API。
     runtimeOnlyNonPublishable(gtnhDev("BetterBuildersWands"))
@@ -99,6 +102,8 @@ dependencies {
     // 开发运行：使用固定 Maven 坐标或需要反混淆的外部模组。
     runtimeOnlyNonPublishable(rfg.deobf("curse.maven:advsolar-362768:2885953"))
     runtimeOnlyNonPublishable(rfg.deobf("curse.maven:BiomesOPlenty-220318:2499612"))
+    // 原版 GraviSuite 由 IC² 论坛提供，使用 GTNH convention 的直链 deobf。
+    runtimeOnlyNonPublishable(deobf("https://forum.industrial-craft.net/core/file-download/8999/", "GraviSuite-1.7.10-2.0.3"))
     runtimeOnlyNonPublishable("ganymedes01.etfuturum:Et-Futurum-Requiem:2.6.60-GTNH:dev")
     runtimeOnlyNonPublishable(rfg.deobf("curse.maven:extra-utilities-225561:2264384"))
     runtimeOnlyNonPublishable("net.industrial-craft:industrialcraft-2:2.2.828-experimental:dev")
@@ -119,7 +124,7 @@ dependencies {
 
     configurations.all {
         resolutionStrategy {
-            force "com.github.GTNewHorizons:GTNHLib:0.11.52"
+            force "com.github.GTNewHorizons:GTNHLib:0.12.14"
         }
     }
 }

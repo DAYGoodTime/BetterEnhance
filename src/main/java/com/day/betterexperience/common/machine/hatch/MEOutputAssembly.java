@@ -315,6 +315,14 @@ public class MEOutputAssembly extends MTEHatchOutputME {
 
     @Override
     @SideOnly(Side.CLIENT)
+    public boolean hasWailaAdvancedBody(ItemStack stack, IWailaDataAccessor accessor, IWailaConfigHandler config) {
+        return super.hasWailaAdvancedBody(stack, accessor, config) || accessor.getNBTData()
+            .getCompoundTag(ITEM_WAILA_TAG)
+            .hasKey("cacheCount");
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
     public void getWailaAdvancedBody(ItemStack stack, List<String> lines, IWailaDataAccessor accessor,
         IWailaConfigHandler config) {
         super.getWailaAdvancedBody(stack, lines, accessor, config);
@@ -330,7 +338,7 @@ public class MEOutputAssembly extends MTEHatchOutputME {
     }
 
     @SideOnly(Side.CLIENT)
-    private static List<String> getItemCacheLines(NBTTagCompound tag, boolean storageCell) {
+    private List<String> getItemCacheLines(NBTTagCompound tag, boolean storageCell) {
         List<String> lines = new ArrayList<>();
         int stackCount = tag.getInteger(storageCell ? "cacheCount" : "stackCount");
         if (stackCount == 0) {
@@ -340,8 +348,8 @@ public class MEOutputAssembly extends MTEHatchOutputME {
         NBTTagList stacks = tag.getTagList(storageCell ? "cacheStacks" : "stacks", 10);
         for (int i = 0; i < stacks.tagCount(); i++) {
             NBTTagCompound entry = stacks.getCompoundTagAt(i);
-            ItemStack item = ItemStack.loadItemStackFromNBT(entry);
-            if (item != null) lines.add(GTWaila.getStackListLine(item.getDisplayName(), entry.getLong("Amount")));
+            String name = itemOutput.getLocalizedName(entry);
+            if (name != null) lines.add(GTWaila.getStackListLine(name, entry.getLong("Amount")));
         }
         if (stackCount > stacks.tagCount()) {
             lines.add(
