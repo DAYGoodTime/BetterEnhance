@@ -13,6 +13,7 @@ import com.day.betterexperience.common.machine.hatch.MEOutputAssembly;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTNetherInterface;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTPreciseHighEnergyPhotonicQuantumMaster;
 import com.day.betterexperience.common.machine.multiblock.FixedDistillationTower;
+import com.day.betterexperience.common.machine.multiblock.MegaIndustrialChisel;
 import com.day.betterexperience.common.machine.multiblock.MegaLatex;
 import com.day.betterexperience.common.machine.multiblock.SteamIndustrialElectrolyzer;
 import com.day.betterexperience.common.machine.singleblock.CellDestroyerElectrolyzer;
@@ -26,6 +27,7 @@ import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.api.enums.GTValues;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.VoltageIndex;
 import gregtech.api.util.GlassTier;
 
@@ -138,10 +140,20 @@ public class MachineLoader {
                 id++,
                 "betterexperience.mega_latex",
                 StatCollector.translateToLocal("betterexperience.machine.mega_latex.name")).getStackForm(1));
+        // Max Tier Glass
         MaxGlass glass = new MaxGlass();
         GameRegistry.registerBlock(glass, "max_glass");
         GlassTier.addCustomGlass(glass, 0, VoltageIndex.MAX, 3);
         BGEMachineList.MaxGlass.set(new ItemStack(glass));
+        // Mega Chisel Machine
+        if (Mods.Chisel.isModLoaded()) {
+            BGEMachineList.MegaIndustrialChisel.set(
+                new MegaIndustrialChisel(
+                    id,
+                    "betterexperience.mega_industrial_chisel",
+                    StatCollector.translateToLocal("betterexperience.machine.mega_industrial_chisel.name"))
+                    .getStackForm(1));
+        }
     }
 
     public static void registerGlassLangKey() {
