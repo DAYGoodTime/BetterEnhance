@@ -21,7 +21,9 @@ public class ClientProxy extends CommonProxy {
         for (BGEMachineList entry : BGEMachineList.values()) {
             if (!entry.isRegistered()) continue;
             if (entry == BGEMachineList.BetterTSTNetherInterface
-                || entry == BGEMachineList.BetterTSTPreciseHighEnergyPhotonicQuantumMaster) {
+                || entry == BGEMachineList.BetterTSTPreciseHighEnergyPhotonicQuantumMaster
+                || entry == BGEMachineList.BetterTSTDSPLauncher
+                || entry == BGEMachineList.BetterTSTDSPReceiver) {
                 AnimatedTooltipHandler.addItemTooltip(
                     entry.get(1),
                     AnimatedTooltipHandler.translatedText("betterexperience.tooltip.tst_original_author"));

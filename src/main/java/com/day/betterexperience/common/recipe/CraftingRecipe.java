@@ -29,7 +29,9 @@ import gregtech.api.recipe.metadata.SimpleRecipeMetadataKey;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipe;
+import gregtech.api.util.GTRecipeConstants;
 import gregtech.api.util.GTUtility;
+import gregtech.api.util.recipe.Scanning;
 import gregtech.common.tileentities.machines.outputme.MTEHatchOutputBusME;
 import gregtech.common.tileentities.machines.outputme.MTEHatchOutputME;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
@@ -409,5 +411,34 @@ public final class CraftingRecipe implements ModRecipeLoader {
             .eut(RECIPE_UHV)
             .addTo(RecipeMaps.assemblerRecipes);
 
+        GTValues.RA.stdBuilder()
+            .metadata(GTRecipeConstants.RESEARCH_ITEM, GTCMItemList.DSPLauncher.get(1))
+            .metadata(GTRecipeConstants.SCANNING, new Scanning(120 * SECONDS, RECIPE_UHV))
+            .itemInputs(
+                GTCMItemList.DSPLauncher.get(1),
+                ItemList.Electric_Motor_UEV.get(16),
+                ItemList.Robot_Arm_UEV.get(8),
+                new Object[] { OrePrefixes.circuit.get(Materials.UEV), 8 },
+                GTCMItemList.DysonSphereFrameComponent.get(32))
+            .fluidInputs(Materials.CosmicNeutronium.getMolten(72 * INGOTS))
+            .itemOutputs(BGEMachineList.BetterTSTDSPLauncher.get(1))
+            .duration(180 * SECONDS)
+            .eut(RECIPE_UEV)
+            .addTo(GTRecipeConstants.AssemblyLine);
+
+        GTValues.RA.stdBuilder()
+            .metadata(GTRecipeConstants.RESEARCH_ITEM, GTCMItemList.DSPReceiver.get(1))
+            .metadata(GTRecipeConstants.SCANNING, new Scanning(120 * SECONDS, RECIPE_UHV))
+            .itemInputs(
+                GTCMItemList.DSPReceiver.get(1),
+                ItemList.Sensor_UEV.get(16),
+                ItemList.Field_Generator_UEV.get(8),
+                new Object[] { OrePrefixes.circuit.get(Materials.UEV), 8 },
+                GTCMItemList.GravitationalLens.get(32))
+            .fluidInputs(Materials.Infinity.getMolten(72 * INGOTS))
+            .itemOutputs(BGEMachineList.BetterTSTDSPReceiver.get(1))
+            .duration(180 * SECONDS)
+            .eut(RECIPE_UEV)
+            .addTo(GTRecipeConstants.AssemblyLine);
     }
 }

@@ -36,7 +36,9 @@ public enum BGEMachineList {
     MaxGlass,
     ConfigurableWirelessEnergyHatch,
     MegaLatex,
-    MegaIndustrialChisel;
+    MegaIndustrialChisel,
+    BetterTSTDSPLauncher,
+    BetterTSTDSPReceiver;
 
     private ItemStack stack;
 

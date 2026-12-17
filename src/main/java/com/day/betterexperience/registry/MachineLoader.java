@@ -10,6 +10,8 @@ import com.day.betterexperience.common.block.MaxGlass;
 import com.day.betterexperience.common.machine.hatch.ConfigurableWirelessEnergyHatch;
 import com.day.betterexperience.common.machine.hatch.LargeSteamHatch;
 import com.day.betterexperience.common.machine.hatch.MEOutputAssembly;
+import com.day.betterexperience.common.machine.multiblock.BetterTSTDSPLauncher;
+import com.day.betterexperience.common.machine.multiblock.BetterTSTDSPReceiver;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTNetherInterface;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTPreciseHighEnergyPhotonicQuantumMaster;
 import com.day.betterexperience.common.machine.multiblock.FixedDistillationTower;
@@ -40,7 +42,7 @@ public class MachineLoader {
         if (Loader.isModLoaded("TwistSpaceTechnology")) {
             registerTSTMachines(id);
         }
-        id += 2;
+        id += 4;
         // SteamIndustrialElectrolyzer
         BGEMachineList.SteamIndustrialElectrolyzer.set(
             new SteamIndustrialElectrolyzer(
@@ -172,9 +174,19 @@ public class MachineLoader {
                 StatCollector.translateToLocal("betterexperience.machine.nether_interface.name")).getStackForm(1));
         BGEMachineList.BetterTSTPreciseHighEnergyPhotonicQuantumMaster.set(
             new BetterTSTPreciseHighEnergyPhotonicQuantumMaster(
-                id,
+                id++,
                 "betterexperience.photonic_quantum_master",
                 StatCollector.translateToLocal("betterexperience.machine.photonic_quantum_master.name"))
                     .getStackForm(1));
+        BGEMachineList.BetterTSTDSPLauncher.set(
+            new BetterTSTDSPLauncher(
+                id++,
+                "betterexperience.dsp_launcher",
+                StatCollector.translateToLocal("betterexperience.machine.dsp_launcher.name")).getStackForm(1));
+        BGEMachineList.BetterTSTDSPReceiver.set(
+            new BetterTSTDSPReceiver(
+                id,
+                "betterexperience.dsp_receiver",
+                StatCollector.translateToLocal("betterexperience.machine.dsp_receiver.name")).getStackForm(1));
     }
 }
