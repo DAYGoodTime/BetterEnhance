@@ -38,7 +38,8 @@ public enum BGEMachineList {
     MegaLatex,
     MegaIndustrialChisel,
     BetterTSTDSPLauncher,
-    BetterTSTDSPReceiver;
+    BetterTSTDSPReceiver,
+    IndustrialBreedingFarm;
 
     private ItemStack stack;
 

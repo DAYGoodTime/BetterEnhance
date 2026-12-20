@@ -56,6 +56,8 @@ dependencies {
 
     // 可选 TST 集成：需要编译和开发运行，但不发布为强制依赖。
     devOnlyNonPublishable("com.github.Nxer:Twist-Space-Technology-Mod:0.8.5:dev")
+    // 可选 Crops NH 集成：工业繁殖场使用其种子、工具和流体。
+    devOnlyNonPublishable(gtnhDev("CropsNH"))
 
     // GTNH：开发整合包内容、配方材料和传递兼容，不发布为本项目依赖。
     runtimeOnlyNonPublishable(gtnhDev("AppleCore"))

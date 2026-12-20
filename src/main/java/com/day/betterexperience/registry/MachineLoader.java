@@ -15,6 +15,7 @@ import com.day.betterexperience.common.machine.multiblock.BetterTSTDSPReceiver;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTNetherInterface;
 import com.day.betterexperience.common.machine.multiblock.BetterTSTPreciseHighEnergyPhotonicQuantumMaster;
 import com.day.betterexperience.common.machine.multiblock.FixedDistillationTower;
+import com.day.betterexperience.common.machine.multiblock.IndustrialBreedingFarm;
 import com.day.betterexperience.common.machine.multiblock.MegaIndustrialChisel;
 import com.day.betterexperience.common.machine.multiblock.MegaLatex;
 import com.day.betterexperience.common.machine.multiblock.SteamIndustrialElectrolyzer;
@@ -156,6 +157,20 @@ public class MachineLoader {
                     StatCollector.translateToLocal("betterexperience.machine.mega_industrial_chisel.name"))
                         .getStackForm(1));
         }
+        id++;
+        if (Loader.isModLoaded("cropsnh")) {
+            registerCropsNHMachines(id);
+        }
+    }
+
+    @Optional.Method(modid = "cropsnh")
+    private static void registerCropsNHMachines(int id) {
+        BGEMachineList.IndustrialBreedingFarm.set(
+            new IndustrialBreedingFarm(
+                id,
+                "betterexperience.industrial_breeding_farm",
+                StatCollector.translateToLocal("betterexperience.machine.industrial_breeding_farm.name"))
+                    .getStackForm(1));
     }
 
     public static void registerGlassLangKey() {

@@ -15,6 +15,8 @@ import com.Nxer.TwistSpaceTechnology.common.GTCMItemList;
 import com.day.betterexperience.api.BGEMachineList;
 import com.day.betterexperience.api.ModRecipeLoader;
 import com.day.betterexperience.common.machine.hatch.MEOutputAssembly;
+import com.gtnewhorizon.cropsnh.api.CropsNHItemList;
+import com.gtnewhorizon.cropsnh.loaders.GTRecipeLoader;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Optional;
@@ -23,6 +25,8 @@ import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
+import gregtech.api.enums.VoltageIndex;
+import gregtech.api.metatileentity.implementations.MTEBasicMachineWithRecipe;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.recipe.RecipeMetadataKey;
 import gregtech.api.recipe.metadata.SimpleRecipeMetadataKey;
@@ -47,6 +51,9 @@ public final class CraftingRecipe implements ModRecipeLoader {
         // TST machines
         if (Loader.isModLoaded("TwistSpaceTechnology")) {
             registerTSTRecipes();
+        }
+        if (BGEMachineList.IndustrialBreedingFarm.isRegistered()) {
+            registerIndustrialBreedingFarmRecipe();
         }
         // Steam Industrial Electrolyzer
         GTModHandler.addCraftingRecipe(
@@ -355,6 +362,18 @@ public final class CraftingRecipe implements ModRecipeLoader {
         long capacity = stack.hasTagCompound() ? stack.getTagCompound()
             .getLong("baseCapacity") : 0;
         return capacity > 0 ? capacity : fallback;
+    }
+
+    @Optional.Method(modid = "cropsnh")
+    private static void registerIndustrialBreedingFarmRecipe() {
+        GTModHandler.addMachineCraftingRecipe(
+            BGEMachineList.IndustrialBreedingFarm.get(1),
+            GTModHandler.RecipeBits.BITS,
+            new Object[] { "PWS", "CMC", "ICI", 'P', MTEBasicMachineWithRecipe.X.ROBOT_ARM, 'W',
+                GTRecipeLoader.getWateringCan(), 'S', MTEBasicMachineWithRecipe.X.SENSOR, 'C',
+                MTEBasicMachineWithRecipe.X.CIRCUIT, 'M', CropsNHItemList.SeedGenerator_MV.get(1), 'I',
+                ItemList.Hatch_Input_Bus_MV },
+            VoltageIndex.MV);
     }
 
     @Optional.Method(modid = "TwistSpaceTechnology")
