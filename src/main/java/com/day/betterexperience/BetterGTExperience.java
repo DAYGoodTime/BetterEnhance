@@ -13,7 +13,7 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
 
 @Mod(
     modid = BetterGTExperience.MODID,
-    version = Tags.VERSION,
+    version = "0.0.5-master.2+110409abe4",
     name = "BetterGTExperience",
     acceptedMinecraftVersions = "[1.7.10]",
     dependencies = "required-after:gtnhlib;required-after:gregtech;required-after:structurelib;after:TwistSpaceTechnology;after:etfuturum;after:cropsnh")

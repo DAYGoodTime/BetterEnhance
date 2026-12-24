@@ -1,0 +1,14 @@
+key.categories.hivetracker=Forestry Hive Tracker
+key.hivetracker.toggle=Toggle Hive Tracking
+key.hivetracker.settings=Open Hive Tracker Settings
+
+hivetracker.settings.title=Hive Tracker
+hivetracker.settings.hint=Toggle: %s  ·  Loaded chunks only
+hivetracker.settings.all=All
+hivetracker.settings.clear=None
+hivetracker.settings.nearest=Mark only the nearest hive
+
+hivetracker.hud.scanning=Searching for hives…
+hivetracker.hud.empty=No matching hives in loaded chunks
+hivetracker.hud.unselected=Choose hives with %s
+hivetracker.hud.target=%s  ·  %s found

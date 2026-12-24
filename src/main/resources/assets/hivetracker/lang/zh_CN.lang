@@ -1,0 +1,14 @@
+key.categories.hivetracker=林业蜂巢追踪
+key.hivetracker.toggle=开关蜂巢追踪
+key.hivetracker.settings=打开蜂巢追踪设置
+
+hivetracker.settings.title=蜂巢追踪
+hivetracker.settings.hint=按 %s 开关追踪，仅搜索已加载区块
+hivetracker.settings.all=全选
+hivetracker.settings.clear=清空
+hivetracker.settings.nearest=只标记最近的蜂巢
+
+hivetracker.hud.scanning=正在搜索蜂巢…
+hivetracker.hud.empty=已加载区块内未找到匹配的蜂巢
+hivetracker.hud.unselected=未选择蜂巢，按 %s 设置
+hivetracker.hud.target=%s  ·  共 %s 个

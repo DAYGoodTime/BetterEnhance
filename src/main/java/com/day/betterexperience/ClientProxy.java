@@ -3,6 +3,7 @@ package com.day.betterexperience;
 import net.minecraft.util.EnumChatFormatting;
 
 import com.day.betterexperience.api.BGEMachineList;
+import com.day.betterexperience.client.hivetracker.HiveTracker;
 import com.day.betterexperience.client.render.MaxGlassRenderer;
 import com.day.betterexperience.common.block.MaxGlass;
 import com.gtnewhorizon.gtnhlib.util.AnimatedTooltipHandler;
@@ -14,6 +15,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
+        HiveTracker.register();
         MaxGlassRenderer.register((MaxGlass) BGEMachineList.MaxGlass.getBlock());
         AnimatedTooltipHandler.addItemTooltip(
             BGEMachineList.MaxGlass.get(1),
