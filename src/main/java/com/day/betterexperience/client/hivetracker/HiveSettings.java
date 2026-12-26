@@ -3,6 +3,7 @@ package com.day.betterexperience.client.hivetracker;
 import java.io.File;
 import java.util.EnumSet;
 import java.util.Locale;
+import java.util.Set;
 
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
@@ -16,11 +17,13 @@ final class HiveSettings {
             Loader.instance()
                 .getConfigDir(),
             "hivetracker.cfg"));
+    private final Set<HiveType> available;
     final EnumSet<HiveType> selected = EnumSet.noneOf(HiveType.class);
     boolean nearestOnly;
 
-    HiveSettings() {
-        for (HiveType type : HiveType.values()) {
+    HiveSettings(Set<HiveType> available) {
+        this.available = available;
+        for (HiveType type : available) {
             if (property(type).getBoolean(true)) selected.add(type);
         }
         nearestOnly = config.get("display", "nearestOnly", false)
@@ -36,7 +39,7 @@ final class HiveSettings {
     }
 
     void save() {
-        for (HiveType type : HiveType.values()) {
+        for (HiveType type : available) {
             property(type).setValue(selected.contains(type));
         }
         config.get("display", "nearestOnly", false)

@@ -22,47 +22,71 @@ final class HiveSettingsScreen extends GuiScreen {
     private static final int CLEAR = 11;
     private static final int NEAREST_ONLY = 12;
     private static final int DONE = 13;
+    private static final int HIVE_ID_START = 100;
+    private static final int PANEL_PADDING = 12;
+    private static final int HEADER_HEIGHT = 37;
+    private static final int ROW_HEIGHT = 17;
+    private static final int FOOTER_HEIGHT = 46;
+    private static final int ICON_OFFSET = 20;
 
     private final HiveSettings options;
     private final Map<HiveType, GuiCheckBox> choices = new EnumMap<>(HiveType.class);
     private final Map<HiveType, ItemStack> icons = new EnumMap<>(HiveType.class);
     private final String hint;
+    private int left;
+    private int top;
+    private int right;
+    private int bottom;
     private GuiCheckBox nearestOnly;
     private boolean changed;
 
-    HiveSettingsScreen(HiveSettings options, Block block, KeyBinding toggle) {
+    HiveSettingsScreen(HiveSettings options, Map<HiveType, Block> hiveBlocks, KeyBinding toggle) {
         this.options = options;
         hint = I18n.format("hivetracker.settings.hint", GameSettings.getKeyDisplayString(toggle.getKeyCode()));
-        for (HiveType type : HiveType.values()) {
-            icons.put(type, new ItemStack(block, 1, type.metadata));
+        for (Map.Entry<HiveType, Block> entry : hiveBlocks.entrySet()) {
+            HiveType type = entry.getKey();
+            icons.put(type, new ItemStack(entry.getValue(), 1, type.metadata));
         }
     }
 
     @Override
     public void initGui() {
-        int cx = width / 2;
-        int cy = height / 2;
+        int panelWidth = Math.min(width - 16, 340);
+        int rows = (icons.size() + 1) / 2;
+        int panelHeight = HEADER_HEIGHT + rows * ROW_HEIGHT + FOOTER_HEIGHT;
+        left = (width - panelWidth) / 2;
+        top = (height - panelHeight) / 2;
+        right = left + panelWidth;
+        bottom = top + panelHeight;
+
+        int columnWidth = (panelWidth - 2 * PANEL_PADDING) / 2;
+        // Leave room for the icon, Forge's 13-pixel checkbox and a gap between columns.
+        int labelWidth = columnWidth - ICON_OFFSET - 13 - 4;
         int index = 0;
-        for (HiveType type : HiveType.values()) {
-            int x = cx - 96 + (index % 2) * 124;
-            int y = cy - 42 + (index / 2) * 24;
-            GuiCheckBox box = new GuiCheckBox(type.metadata, x, y, type.displayName(), options.selected.contains(type));
+        for (HiveType type : icons.keySet()) {
+            int x = left + PANEL_PADDING + ICON_OFFSET + (index % 2) * columnWidth;
+            int y = top + HEADER_HEIGHT + (index / 2) * ROW_HEIGHT + 3;
+            String label = fontRendererObj.trimStringToWidth(type.displayName(), labelWidth);
+            GuiCheckBox box = new GuiCheckBox(HIVE_ID_START + index, x, y, label, options.selected.contains(type));
             box.packedFGColour = type.color;
-            box.width = 96;
             choices.put(type, box);
             buttonList.add(box);
             index++;
         }
-        buttonList.add(new GuiButton(SELECT_ALL, cx + 8, cy + 26, 52, 20, I18n.format("hivetracker.settings.all")));
-        buttonList.add(new GuiButton(CLEAR, cx + 64, cy + 26, 52, 20, I18n.format("hivetracker.settings.clear")));
+        int buttonsY = bottom - 25;
+        int contentLeft = left + PANEL_PADDING;
+        buttonList
+            .add(new GuiButton(SELECT_ALL, contentLeft, buttonsY, 52, 20, I18n.format("hivetracker.settings.all")));
+        buttonList
+            .add(new GuiButton(CLEAR, contentLeft + 56, buttonsY, 52, 20, I18n.format("hivetracker.settings.clear")));
         nearestOnly = new GuiCheckBox(
             NEAREST_ONLY,
-            cx - 116,
-            cy + 66,
+            contentLeft,
+            bottom - 40,
             I18n.format("hivetracker.settings.nearest"),
             options.nearestOnly);
         buttonList.add(nearestOnly);
-        buttonList.add(new GuiButton(DONE, cx + 36, cy + 62, 80, 20, I18n.format("gui.done")));
+        buttonList.add(new GuiButton(DONE, right - PANEL_PADDING - 80, buttonsY, 80, 20, I18n.format("gui.done")));
     }
 
     @Override
@@ -90,12 +114,13 @@ final class HiveSettingsScreen extends GuiScreen {
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         drawDefaultBackground();
         int cx = width / 2;
-        int cy = height / 2;
-        drawRect(cx - 132, cy - 94, cx + 132, cy + 94, 0xD0101018);
-        drawCenteredString(fontRendererObj, I18n.format("hivetracker.settings.title"), cx, cy - 83, 0xFFE36F);
-        drawCenteredString(fontRendererObj, hint, cx, cy - 68, 0xCCCCCC);
-        drawRect(cx - 116, cy - 54, cx + 116, cy - 53, 0x55FFFFFF);
-        drawRect(cx - 116, cy + 53, cx + 116, cy + 54, 0x55FFFFFF);
+        drawRect(left, top, right, bottom, 0xD0101018);
+        drawCenteredString(fontRendererObj, I18n.format("hivetracker.settings.title"), cx, top + 8, 0xFFE36F);
+        drawCenteredString(fontRendererObj, hint, cx, top + 21, 0xCCCCCC);
+        int contentLeft = left + PANEL_PADDING;
+        int contentRight = right - PANEL_PADDING;
+        drawRect(contentLeft, top + 32, contentRight, top + 33, 0x55FFFFFF);
+        drawRect(contentLeft, bottom - FOOTER_HEIGHT + 1, contentRight, bottom - FOOTER_HEIGHT + 2, 0x55FFFFFF);
         super.drawScreen(mouseX, mouseY, partialTicks);
 
         RenderHelper.enableGUIStandardItemLighting();
@@ -106,7 +131,7 @@ final class HiveSettingsScreen extends GuiScreen {
                     fontRendererObj,
                     mc.getTextureManager(),
                     icons.get(entry.getKey()),
-                    box.xPosition - 20,
+                    box.xPosition - ICON_OFFSET,
                     box.yPosition - 3);
             }
         } finally {

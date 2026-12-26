@@ -3,6 +3,7 @@ package com.day.betterexperience.client.hivetracker;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -21,13 +22,17 @@ final class HiveScanner {
     private static final long SCAN_BUDGET_NS = 1_000_000L;
     private static final Comparator<Target> NEAREST_FIRST = Comparator.comparingDouble(target -> target.distanceSq);
 
-    private final Block hiveBlock;
+    private final Map<Block, Map<Integer, HiveType>> typesByBlock = new IdentityHashMap<>();
     private final Set<ChunkCoordIntPair> pending = new LinkedHashSet<>();
     private final Map<ChunkCoordIntPair, List<Target>> found = new HashMap<>();
     final List<Target> matches = new ArrayList<>();
 
-    HiveScanner(Block hiveBlock, Set<ChunkCoordIntPair> loaded, EntityPlayer player) {
-        this.hiveBlock = hiveBlock;
+    HiveScanner(Map<HiveType, Block> hiveBlocks, Set<ChunkCoordIntPair> loaded, EntityPlayer player) {
+        for (Map.Entry<HiveType, Block> entry : hiveBlocks.entrySet()) {
+            HiveType type = entry.getKey();
+            typesByBlock.computeIfAbsent(entry.getValue(), ignored -> new HashMap<>())
+                .put(type.metadata, type);
+        }
         List<ChunkCoordIntPair> initial = new ArrayList<>(loaded);
         initial.sort(
             Comparator.comparingDouble(
@@ -57,8 +62,9 @@ final class HiveScanner {
         for (List<Target> chunkTargets : found.values()) {
             for (Target target : chunkTargets) {
                 if (!options.selected.contains(target.type)) continue;
-                if (world.getBlock(target.x, target.y, target.z) != hiveBlock
-                    || world.getBlockMetadata(target.x, target.y, target.z) != target.type.metadata) continue;
+                Map<Integer, HiveType> types = typesByBlock.get(world.getBlock(target.x, target.y, target.z));
+                if (types == null || types.get(world.getBlockMetadata(target.x, target.y, target.z)) != target.type)
+                    continue;
                 target.distanceSq = player.getDistanceSq(target.x + 0.5, target.y + 0.5, target.z + 0.5);
                 matches.add(target);
             }
@@ -86,8 +92,9 @@ final class HiveScanner {
             for (int y = 0; y < 16; y++) {
                 for (int z = 0; z < 16; z++) {
                     for (int x = 0; x < 16; x++) {
-                        if (section.getBlockByExtId(x, y, z) != hiveBlock) continue;
-                        HiveType type = HiveType.fromMetadata(section.getExtBlockMetadata(x, y, z));
+                        Map<Integer, HiveType> types = typesByBlock.get(section.getBlockByExtId(x, y, z));
+                        if (types == null) continue;
+                        HiveType type = types.get(section.getExtBlockMetadata(x, y, z));
                         if (type == null) continue;
                         found.computeIfAbsent(pos, ignored -> new ArrayList<>())
                             .add(

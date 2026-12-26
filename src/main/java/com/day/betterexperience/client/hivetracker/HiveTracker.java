@@ -1,6 +1,8 @@
 package com.day.betterexperience.client.hivetracker;
 
+import java.util.EnumMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.block.Block;
@@ -19,11 +21,10 @@ import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
-import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** Call once from client initialization. The tracker only needs Forge, Minecraft and the hive block at runtime. */
+/** Call once from client initialization to track the hive blocks present in the registry. */
 @SideOnly(Side.CLIENT)
 public final class HiveTracker {
 
@@ -32,21 +33,26 @@ public final class HiveTracker {
     private final Minecraft mc = Minecraft.getMinecraft();
     private final KeyBinding toggle = new KeyBinding("key.hivetracker.toggle", Keyboard.KEY_LBRACKET, CATEGORY);
     private final KeyBinding settings = new KeyBinding("key.hivetracker.settings", Keyboard.KEY_RBRACKET, CATEGORY);
-    private final HiveSettings options = new HiveSettings();
-    private final Block hiveBlock;
+    private final HiveSettings options;
+    private final Map<HiveType, Block> hiveBlocks;
     // Keep only coordinates while disabled so the first key press also covers chunks received before it.
     private final Set<ChunkCoordIntPair> loaded = new HashSet<>();
     private HiveScanner scanner;
 
-    private HiveTracker(Block hiveBlock) {
-        this.hiveBlock = hiveBlock;
+    private HiveTracker(Map<HiveType, Block> hiveBlocks) {
+        this.hiveBlocks = hiveBlocks;
+        options = new HiveSettings(hiveBlocks.keySet());
     }
 
     public static void register() {
-        Block block = GameRegistry.findBlock("Forestry", "beehives");
-        if (block == null) return;
+        Map<HiveType, Block> hiveBlocks = new EnumMap<>(HiveType.class);
+        for (HiveType type : HiveType.values()) {
+            Block block = type.findBlock();
+            if (block != null) hiveBlocks.put(type, block);
+        }
+        if (hiveBlocks.isEmpty()) return;
 
-        HiveTracker tracker = new HiveTracker(block);
+        HiveTracker tracker = new HiveTracker(hiveBlocks);
         ClientRegistry.registerKeyBinding(tracker.toggle);
         ClientRegistry.registerKeyBinding(tracker.settings);
         FMLCommonHandler.instance()
@@ -87,10 +93,10 @@ public final class HiveTracker {
 
         if (mc.currentScreen == null) {
             if (toggle.isPressed()) {
-                scanner = scanner == null ? new HiveScanner(hiveBlock, loaded, mc.thePlayer) : null;
+                scanner = scanner == null ? new HiveScanner(hiveBlocks, loaded, mc.thePlayer) : null;
             }
             if (settings.isPressed()) {
-                mc.displayGuiScreen(new HiveSettingsScreen(options, hiveBlock, toggle));
+                mc.displayGuiScreen(new HiveSettingsScreen(options, hiveBlocks, toggle));
             }
         }
         if (scanner != null && !mc.isGamePaused()) scanner.tick(mc.theWorld, mc.thePlayer, options);
