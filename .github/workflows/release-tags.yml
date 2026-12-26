@@ -4,11 +4,101 @@ name: Release tagged build
 on:
   push:
     tags: [ '*' ]
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tag(s) to release, separated by commas; blank releases all existing tags'
+        required: false
+        type: string
 
 permissions:
   contents: write
 
 jobs:
   release-tags:
+    if: github.event_name == 'push' && github.ref_name != 'dev-build'
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
     secrets: inherit
+
+  release-historical-tags:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: true
+
+      - name: Build and release selected tags
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAGS: ${{ github.event.inputs.tags }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          if [[ -n "$EVENT_TAGS" ]]; then
+            IFS=',' read -r -a tags <<< "$EVENT_TAGS"
+          else
+            mapfile -t tags < <(git tag --list --sort=version:refname)
+          fi
+
+          if [[ ${#tags[@]} -eq 0 ]]; then
+            echo "No tags selected" >&2
+            exit 1
+          fi
+
+          for raw_tag in "${tags[@]}"; do
+            tag="$(printf '%s' "$raw_tag" | xargs)"
+            if [[ -z "$tag" ]]; then
+              continue
+            fi
+            if ! git show-ref --verify --quiet "refs/tags/$tag"; then
+              echo "Tag does not exist: $tag" >&2
+              exit 1
+            fi
+
+            echo "Building $tag"
+            git checkout --detach "refs/tags/$tag"
+            gtnh_version="$(awk -F '"' '/gtnhVersion[[:space:]]*=/ { print $2; exit }' dependencies.gradle)"
+            if [[ -z "$gtnh_version" ]]; then
+              echo "Could not find gtnhVersion in $tag:dependencies.gradle" >&2
+              exit 1
+            fi
+
+            ./gradlew --no-daemon clean setupCIWorkspace assemble
+
+            shopt -s nullglob
+            jars=(build/libs/*.jar)
+            if [[ ${#jars[@]} -eq 0 ]]; then
+              echo "No JAR files were produced for $tag" >&2
+              exit 1
+            fi
+
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release already exists for $tag; skipping"
+              continue
+            fi
+
+            notes_file="$(mktemp)"
+            gh api --method POST "repos/$REPOSITORY/releases/generate-notes" \
+              -f "tag_name=$tag" --jq '.body' > "$notes_file"
+            printf '\n\n**Supported GTNH version:** `%s`\n' "$gtnh_version" >> "$notes_file"
+
+            gh release create "$tag" "${jars[@]}" \
+              --title "$tag" \
+              --notes-file "$notes_file"
+            rm "$notes_file"
+          done
