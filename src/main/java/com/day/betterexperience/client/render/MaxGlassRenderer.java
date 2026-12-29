@@ -63,7 +63,7 @@ public final class MaxGlassRenderer implements ISimpleBlockRenderingHandler {
             boolean bottom = face.neighbor(world, x, y, z, 0, 1) == block;
             IIcon icon = block.getIcon(normal.ordinal(), 0);
             if (!left && !right && !top && !bottom) {
-                face.draw(tessellator, icon, x, y, z, 0, 0, 16, 16, 0, 0);
+                face.draw(tessellator, icon, x, y, z, 0, 0, 16, 16);
             } else {
                 drawQuadrant(tessellator, icon, world, block, face, x, y, z, 0, 0, left, top);
                 drawQuadrant(tessellator, icon, world, block, face, x, y, z, 8, 0, right, top);
@@ -84,28 +84,15 @@ public final class MaxGlassRenderer implements ISimpleBlockRenderingHandler {
         int maxU = u + 8 - (horizontal && !left ? 1 : 0);
         int minV = v + (vertical && top ? 1 : 0);
         int maxV = v + 8 - (vertical && !top ? 1 : 0);
-        face.draw(tessellator, icon, x, y, z, minU, minV, maxU, maxV, 0, 0);
+        face.draw(tessellator, icon, x, y, z, minU, minV, maxU, maxV);
 
-        int edgeU = left ? 0 : 15;
-        int edgeV = top ? 0 : 15;
-        if (horizontal != vertical) {
-            // Carry the exposed frame across the join between two blocks.
-            face.draw(tessellator, icon, x, y, z, edgeU, edgeV, edgeU + 1, edgeV + 1, 0, 0);
-        } else if (horizontal && face.neighbor(world, x, y, z, left ? -1 : 1, top ? -1 : 1) != block) {
-            int cornerU = left ? 7 : 8;
-            int cornerV = top ? 7 : 8;
-            face.draw(
-                tessellator,
-                icon,
-                x,
-                y,
-                z,
-                cornerU,
-                cornerV,
-                cornerU + 1,
-                cornerV + 1,
-                15 - edgeU - cornerU,
-                15 - edgeV - cornerV);
+        boolean innerCorner = horizontal && vertical
+            && face.neighbor(world, x, y, z, left ? -1 : 1, top ? -1 : 1) != block;
+        if (horizontal != vertical || innerCorner) {
+            // Carry an exposed edge across the seam or close the frame at a missing diagonal.
+            int edgeU = left ? 0 : 15;
+            int edgeV = top ? 0 : 15;
+            face.draw(tessellator, icon, x, y, z, edgeU, edgeV, edgeU + 1, edgeV + 1);
         }
     }
 
@@ -149,27 +136,25 @@ public final class MaxGlassRenderer implements ISimpleBlockRenderingHandler {
                 z + columns * right.offsetZ + rows * down.offsetZ);
         }
 
-        void draw(Tessellator tessellator, IIcon icon, int x, int y, int z, int minU, int minV, int maxU, int maxV,
-            int textureOffsetU, int textureOffsetV) {
+        void draw(Tessellator tessellator, IIcon icon, int x, int y, int z, int minU, int minV, int maxU, int maxV) {
             double centerX = x + (1 + normal.offsetX) * 0.5;
             double centerY = y + (1 + normal.offsetY) * 0.5;
             double centerZ = z + (1 + normal.offsetZ) * 0.5;
-            vertex(tessellator, icon, centerX, centerY, centerZ, minU, maxV, textureOffsetU, textureOffsetV);
-            vertex(tessellator, icon, centerX, centerY, centerZ, maxU, maxV, textureOffsetU, textureOffsetV);
-            vertex(tessellator, icon, centerX, centerY, centerZ, maxU, minV, textureOffsetU, textureOffsetV);
-            vertex(tessellator, icon, centerX, centerY, centerZ, minU, minV, textureOffsetU, textureOffsetV);
+            vertex(tessellator, icon, centerX, centerY, centerZ, minU, maxV);
+            vertex(tessellator, icon, centerX, centerY, centerZ, maxU, maxV);
+            vertex(tessellator, icon, centerX, centerY, centerZ, maxU, minV);
+            vertex(tessellator, icon, centerX, centerY, centerZ, minU, minV);
         }
 
-        private void vertex(Tessellator tessellator, IIcon icon, double x, double y, double z, int u, int v,
-            int textureOffsetU, int textureOffsetV) {
+        private void vertex(Tessellator tessellator, IIcon icon, double x, double y, double z, int u, int v) {
             double across = u / 16.0 - 0.5;
             double downwards = v / 16.0 - 0.5;
             tessellator.addVertexWithUV(
                 x + across * right.offsetX,
                 y + downwards * down.offsetY,
                 z + across * right.offsetZ + downwards * down.offsetZ,
-                icon.getInterpolatedU(u + textureOffsetU),
-                icon.getInterpolatedV(v + textureOffsetV));
+                icon.getInterpolatedU(u),
+                icon.getInterpolatedV(v));
         }
     }
 }

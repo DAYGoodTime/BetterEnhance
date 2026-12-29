@@ -60,6 +60,7 @@ dependencies {
     devOnlyNonPublishable(gtnhDev("CropsNH"))
 
     // GTNH：开发整合包内容、配方材料和传递兼容，不发布为本项目依赖。
+    runtimeOnlyNonPublishable(gtnhDev("Angelica"))
     runtimeOnlyNonPublishable(gtnhDev("AppleCore"))
     runtimeOnlyNonPublishable(gtnhDev("Avaritia"))
     runtimeOnlyNonPublishable(gtnhDev("Avaritiaddons"))

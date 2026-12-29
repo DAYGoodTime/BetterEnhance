@@ -4,6 +4,7 @@ plugins {
     id("com.gtnewhorizons.gtnhconvention")
 }
 
+// 超出了windows命令行字符上限，所以改成使用arg文件的形式来存入运行参数
 if (System.getProperty("os.name").startsWith("Windows")) {
     tasks.named<JavaExec>("runClient25") {
         val emptyClasspath = objects.fileCollection()
