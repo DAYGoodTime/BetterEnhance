@@ -14,10 +14,16 @@ import static gregtech.api.util.GTStructureUtility.ofFrame;
 import java.util.List;
 import java.util.Map;
 
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
+import net.minecraft.world.World;
 
+import com.day.betterexperience.common.machine.multiblock.base.WirelessUpgrade;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
@@ -35,6 +41,8 @@ import gregtech.api.structure.error.StructureError;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.common.misc.GTStructureChannels;
 import gregtech.common.tileentities.machines.multi.MTEIndustrialChisel;
+import mcp.mobius.waila.api.IWailaConfigHandler;
+import mcp.mobius.waila.api.IWailaDataAccessor;
 
 @IMetaTileEntity.SkipGenerateDescription
 public class MegaIndustrialChisel extends MTEIndustrialChisel {
@@ -56,7 +64,6 @@ public class MegaIndustrialChisel extends MTEIndustrialChisel {
     private static final int HINT_ENERGY = 2;
     private static final int HINT_MUFFLER = 3;
 
-    // GPT-6.3 Astra's design, indexed by depth, row from the top, and column.
     // spotless:off
     private static final IStructureDefinition<MTEIndustrialChisel> STRUCTURE = StructureDefinition
         .<MTEIndustrialChisel>builder()
@@ -191,6 +198,7 @@ public class MegaIndustrialChisel extends MTEIndustrialChisel {
         .addElement('M', Muffler.newAny(Casings.SturdyPrinterCasing.textureId, HINT_MUFFLER))
         .build();
 
+    private final WirelessUpgrade wirelessUpgrade = new WirelessUpgrade();
     private int glassTier = GLASS_UNSET;
     private HeatingCoilLevel coilLevel = HeatingCoilLevel.None;
 
@@ -228,7 +236,7 @@ public class MegaIndustrialChisel extends MTEIndustrialChisel {
         glassTier = GLASS_UNSET;
         coilLevel = HeatingCoilLevel.None;
         if (!checkPiece(MAIN, OFFSET_X, OFFSET_Y, OFFSET_Z, errors)) return;
-        checkHasAnyEnergy(errors);
+        if (!wirelessUpgrade.isInstalled()) checkHasAnyEnergy(errors);
         checkOneMaintenanceHatch(errors);
         checkHasInputBus(errors);
         checkHasOutputBus(errors);
@@ -246,11 +254,80 @@ public class MegaIndustrialChisel extends MTEIndustrialChisel {
     }
 
     @Override
+    public long getMaxInputVoltage() {
+        return wirelessUpgrade.isInstalled() ? WirelessUpgrade.MAX_VOLTAGE : super.getMaxInputVoltage();
+    }
+
+    @Override
+    public long getAverageInputVoltage() {
+        return wirelessUpgrade.isInstalled() ? WirelessUpgrade.MAX_VOLTAGE : super.getAverageInputVoltage();
+    }
+
+    @Override
     protected void setProcessingLogicPower(ProcessingLogic logic) {
-        super.setProcessingLogicPower(logic);
+        if (wirelessUpgrade.isInstalled()) {
+            wirelessUpgrade.configurePower(logic, getBaseMetaTileEntity());
+        } else {
+            super.setProcessingLogicPower(logic);
+        }
         boolean perfectOverclock = glassTier >= VoltageIndex.UEV
             && getAverageInputVoltage() >= GTValues.V[VoltageIndex.UEV];
         logic.setOverclock(perfectOverclock ? 4.0D : 2.0D, 4.0D);
+    }
+
+    @Override
+    public boolean drainEnergyInput(long eu) {
+        if (!wirelessUpgrade.isInstalled()) return super.drainEnergyInput(eu);
+        return wirelessUpgrade.drain(getBaseMetaTileEntity(), eu);
+    }
+
+    @Override
+    public boolean onRightclick(IGregTechTileEntity tile, EntityPlayer player) {
+        return wirelessUpgrade.onRightclick(this, tile, player, true) || super.onRightclick(tile, player);
+    }
+
+    @Override
+    public void onFirstTick(IGregTechTileEntity tile) {
+        super.onFirstTick(tile);
+        wirelessUpgrade.onFirstTick(tile);
+    }
+
+    @Override
+    public void saveNBTData(NBTTagCompound tag) {
+        super.saveNBTData(tag);
+        wirelessUpgrade.save(tag);
+    }
+
+    @Override
+    public void loadNBTData(NBTTagCompound tag) {
+        super.loadNBTData(tag);
+        wirelessUpgrade.load(tag);
+    }
+
+    @Override
+    public void setItemNBT(NBTTagCompound tag) {
+        super.setItemNBT(tag);
+        wirelessUpgrade.save(tag);
+    }
+
+    @Override
+    public void addAdditionalTooltipInformation(ItemStack stack, List<String> tooltip) {
+        super.addAdditionalTooltipInformation(stack, tooltip);
+        WirelessUpgrade.addStatus(stack.getTagCompound(), tooltip);
+    }
+
+    @Override
+    public void getWailaNBTData(EntityPlayerMP player, TileEntity tile, NBTTagCompound tag, World world, int x, int y,
+        int z) {
+        super.getWailaNBTData(player, tile, tag, world, x, y, z);
+        wirelessUpgrade.save(tag);
+    }
+
+    @Override
+    public void getWailaBody(ItemStack stack, List<String> tooltip, IWailaDataAccessor accessor,
+        IWailaConfigHandler config) {
+        super.getWailaBody(stack, tooltip, accessor, config);
+        WirelessUpgrade.addStatus(accessor.getNBTData(), tooltip);
     }
 
     @Override

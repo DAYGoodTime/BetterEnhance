@@ -357,6 +357,11 @@ public class BetterTSTDSPReceiver extends BGTEMultiblockBase<BetterTSTDSPReceive
     }
 
     @Override
+    protected boolean supportsWirelessUpgrade() {
+        return false;
+    }
+
+    @Override
     public boolean onRunningTick(ItemStack stack) {
         storedEU = storedEU.add(getGeneratedEU());
         return true;

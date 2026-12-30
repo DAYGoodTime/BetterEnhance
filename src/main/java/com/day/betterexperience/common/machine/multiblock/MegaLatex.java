@@ -1,5 +1,9 @@
 package com.day.betterexperience.common.machine.multiblock;
 
+import static com.day.betterexperience.common.machine.multiblock.MegaLatexShape.DEPTH_OFFSET;
+import static com.day.betterexperience.common.machine.multiblock.MegaLatexShape.HORIZONTAL_OFFSET;
+import static com.day.betterexperience.common.machine.multiblock.MegaLatexShape.MIN_PORT_CASINGS;
+import static com.day.betterexperience.common.machine.multiblock.MegaLatexShape.VERTICAL_OFFSET;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlocksTiered;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
@@ -53,10 +57,6 @@ import tectech.thing.metaTileEntity.hatch.MTEHatchEnergyTunnel;
 public class MegaLatex extends BGTEMultiblockBase<MegaLatex> implements ICasingTextureProvider {
 
     private static final String MAIN = "main";
-    private static final int HORIZONTAL_OFFSET = 7;
-    private static final int VERTICAL_OFFSET = 14;
-    private static final int DEPTH_OFFSET = 0;
-    private static final int MIN_PORT_CASINGS = 24;
     private static final int CASING_TEXTURE = Casings.ChemicallyInertMachineCasing.getTextureId();
 
     // Trial balance, indexed by the uniform pipe tier from tin to black plutonium.
@@ -67,111 +67,8 @@ public class MegaLatex extends BGTEMultiblockBase<MegaLatex> implements ICasingT
     private static final double DURATION_STEP = 0.85;
     private static final int SINGULARITY_PARALLEL_MULTIPLIER = 16;
 
-    // Horizontal layers, top to bottom. The three pipe columns are at x=3, 7 and 11.
-    // spotless:off
-    private static final String[][] SHAPE = {
-        {
-            "               ",
-            "               ",
-            "   CCCCCCCCC   ",
-            "  CCCCCCCCCCC  ",
-            " CCCCCCCCCCCCC ",
-            "  CCCCCCCCCCC  ",
-            "   CCCCCCCCC   ",
-            "               ",
-            "               "
-        }, {
-            "               ",
-            "               ",
-            "               ",
-            "  FFF FFF FFF  ",
-            "  FPF FPF FPF  ",
-            "  FFF FFF FFF  ",
-            "               ",
-            "               ",
-            "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ",
-            "               ",
-            "   F   F   F   ",
-            "  CCCCCCCCCCC  ",
-            " FCPCCCPCCCPCF ",
-            "  CCCCCCCCCCC  ",
-            "   F   F   F   ",
-            "               ",
-            "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ", "               ", "               ",
-            "  GGG GGG GGG  ", "  GPG GPG GPG  ", "  GGG GGG GGG  ",
-            "               ", "               ", "               "
-        }, {
-            "               ",
-            "               ",
-            "               ",
-            "  FFF FFF FFF  ",
-            "  FPF FPF FPF  ",
-            "  FFF FFF FFF  ",
-            "               ",
-            "               ",
-            "               "
-        }, {
-            "               ",
-            " CCCCCCCCCCCCC ",
-            " CCCCCCCCCCCCC ",
-            " CCCCCCCCCCCCC ",
-            " CCCCCCCCCCCCC ",
-            " CCCCCCCCCCCCC ",
-            " CCCCCCCCCCCCC ",
-            " CCCCCCCCCCCCC ",
-            "               "
-        }, {
-            "  HHHHH~HHHHH  ",
-            " HHCCCCCCCCCHH ",
-            "HHCCCCCCCCCCCHH",
-            "HCCCCCCCCCCCCCH",
-            "HCCCCCCCCCCCCCH",
-            "HCCCCCCCCCCCCCH",
-            "HHCCCCCCCCCCCHH",
-            " HHCCCCCCCCCHH ",
-            "  HHHHHHHHHHH  "
-        }
-    };
-    // spotless:on
-
     private static final IStructureDefinition<MegaLatex> STRUCTURE = StructureDefinition.<MegaLatex>builder()
-        .addShape(MAIN, transpose(SHAPE))
+        .addShape(MAIN, transpose(MegaLatexShape.SHAPE))
         .addElement('C', Casings.ChemicallyInertMachineCasing.asElement())
         .addElement('F', ofFrame(Materials.PolyvinylChloride))
         .addElement('G', chainAllGlasses())
@@ -380,13 +277,29 @@ public class MegaLatex extends BGTEMultiblockBase<MegaLatex> implements ICasingT
                     EUT_STEP * 100,
                     "singularityParallel",
                     SINGULARITY_PARALLEL_MULTIPLIER))
-            .beginStructureBlock(15, 15, 9, false)
-            .addController(StatCollector.translateToLocal("gt.mbtt.structure.front_bottom_center"))
-            .addCasing("277–291", Casings.ChemicallyInertMachineCasing.getLocalizedName(), false)
-            .addCasing("216", StatCollector.translateToLocal("gt.mbtt.structure.any_tiered_glass"), false)
-            .addCasing("56", OrePrefixes.frameGt.getLocalizedNameForItem(Materials.PolyvinylChloride), false)
-            .addCasing("36", StatCollector.translateToLocal("GT5U.MBTT.Tiers.ItemPipe"), true)
-            .addEnergyHatch("1+", hatchPosition, 1)
+            .beginStructureBlock(MegaLatexShape.WIDTH, MegaLatexShape.HEIGHT, MegaLatexShape.DEPTH, false)
+            .addController(StatCollector.translateToLocal("betterexperience.machine.mega_latex.controller_position"))
+            .addCasing(
+                (MegaLatexShape.CASING_COUNT + MIN_PORT_CASINGS) + "–"
+                    + (MegaLatexShape.CASING_COUNT + MegaLatexShape.PORT_COUNT - 4),
+                Casings.ChemicallyInertMachineCasing.getLocalizedName(),
+                false)
+            .addCasing(
+                Integer.toString(MegaLatexShape.GLASS_COUNT),
+                StatCollector.translateToLocal("gt.mbtt.structure.any_tiered_glass"),
+                false)
+            .addCasing(
+                Integer.toString(MegaLatexShape.FRAME_COUNT),
+                OrePrefixes.frameGt.getLocalizedNameForItem(Materials.PolyvinylChloride),
+                false)
+            .addCasing(
+                Integer.toString(MegaLatexShape.PIPE_COUNT),
+                StatCollector.translateToLocal("GT5U.MBTT.Tiers.ItemPipe"),
+                true)
+            .addEnergyHatch(
+                StatCollector.translateToLocal("betterexperience.machine.energy_hatch_count_with_wireless"),
+                hatchPosition,
+                1)
             .addMaintenanceHatch("1", hatchPosition, 1)
             .addInputBus("1+", hatchPosition, 1)
             .addInputHatch("1+", hatchPosition, 1)

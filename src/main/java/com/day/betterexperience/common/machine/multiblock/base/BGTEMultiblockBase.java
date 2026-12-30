@@ -1,10 +1,13 @@
 package com.day.betterexperience.common.machine.multiblock.base;
 
 import java.util.List;
-import java.util.UUID;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
@@ -13,10 +16,15 @@ import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.interfaces.tileentity.IVoidable;
 import gregtech.api.logic.ProcessingLogic;
 import gregtech.api.metatileentity.implementations.MTEExtendedPowerMultiBlockBase;
+import gregtech.api.structure.error.StructureError;
 import gregtech.api.util.GTUtility;
+import mcp.mobius.waila.api.IWailaConfigHandler;
+import mcp.mobius.waila.api.IWailaDataAccessor;
 
 public abstract class BGTEMultiblockBase<T extends BGTEMultiblockBase<T>> extends MTEExtendedPowerMultiBlockBase<T>
     implements ISurvivalConstructable, IVoidable {
+
+    private final WirelessUpgrade wirelessUpgrade = new WirelessUpgrade();
 
     protected BGTEMultiblockBase(int id, String name, String regional) {
         super(id, name, regional);
@@ -37,6 +45,94 @@ public abstract class BGTEMultiblockBase<T extends BGTEMultiblockBase<T>> extend
     protected void setupProcessingLogic(ProcessingLogic logic) {
         super.setupProcessingLogic(logic);
         logic.setOverclock(getPerfectOC() ? 4.0 : 2.0, 4.0);
+    }
+
+    @Override
+    protected void setProcessingLogicPower(ProcessingLogic logic) {
+        if (!hasWirelessUpgrade()) {
+            super.setProcessingLogicPower(logic);
+            return;
+        }
+        wirelessUpgrade.configurePower(logic, getBaseMetaTileEntity());
+    }
+
+    @Override
+    public long getMaxInputVoltage() {
+        return hasWirelessUpgrade() ? WirelessUpgrade.MAX_VOLTAGE : super.getMaxInputVoltage();
+    }
+
+    @Override
+    public long getAverageInputVoltage() {
+        return hasWirelessUpgrade() ? WirelessUpgrade.MAX_VOLTAGE : super.getAverageInputVoltage();
+    }
+
+    @Override
+    public long getMaxInputEu() {
+        if (!hasWirelessUpgrade()) return super.getMaxInputEu();
+        return wirelessUpgrade.getMaxInputEu(getBaseMetaTileEntity());
+    }
+
+    @Override
+    protected void checkHasAnyEnergy(List<StructureError> errors) {
+        if (!hasWirelessUpgrade()) super.checkHasAnyEnergy(errors);
+    }
+
+    @Override
+    public boolean drainEnergyInput(long eu) {
+        if (!hasWirelessUpgrade()) return super.drainEnergyInput(eu);
+        return wirelessUpgrade.drain(getBaseMetaTileEntity(), eu);
+    }
+
+    protected boolean hasWirelessUpgrade() {
+        return wirelessUpgrade.isInstalled();
+    }
+
+    protected boolean supportsWirelessUpgrade() {
+        return true;
+    }
+
+    @Override
+    public void saveNBTData(NBTTagCompound tag) {
+        super.saveNBTData(tag);
+        wirelessUpgrade.save(tag);
+    }
+
+    @Override
+    public void loadNBTData(NBTTagCompound tag) {
+        super.loadNBTData(tag);
+        wirelessUpgrade.load(tag);
+    }
+
+    @Override
+    public void setItemNBT(NBTTagCompound tag) {
+        super.setItemNBT(tag);
+        wirelessUpgrade.save(tag);
+    }
+
+    @Override
+    public void addAdditionalTooltipInformation(ItemStack stack, List<String> tooltip) {
+        super.addAdditionalTooltipInformation(stack, tooltip);
+        WirelessUpgrade.addStatus(stack.getTagCompound(), tooltip);
+    }
+
+    @Override
+    public void getWailaNBTData(EntityPlayerMP player, TileEntity tile, NBTTagCompound tag, World world, int x, int y,
+        int z) {
+        super.getWailaNBTData(player, tile, tag, world, x, y, z);
+        wirelessUpgrade.save(tag);
+    }
+
+    @Override
+    public void getWailaBody(ItemStack stack, List<String> tooltip, IWailaDataAccessor accessor,
+        IWailaConfigHandler config) {
+        super.getWailaBody(stack, tooltip, accessor, config);
+        WirelessUpgrade.addStatus(accessor.getNBTData(), tooltip);
+    }
+
+    @Override
+    public void onFirstTick(IGregTechTileEntity tile) {
+        super.onFirstTick(tile);
+        wirelessUpgrade.onFirstTick(tile);
     }
 
     public boolean getPerfectOC() {
@@ -155,15 +251,10 @@ public abstract class BGTEMultiblockBase<T extends BGTEMultiblockBase<T>> extend
         return false;
     }
 
-    private UUID wirelessOwner() {
-        IGregTechTileEntity tile = getBaseMetaTileEntity();
-        return tile == null ? null : tile.getOwnerUuid();
-    }
-
     @Override
     public boolean onRightclick(IGregTechTileEntity tile, EntityPlayer player) {
-        // TODO wireless support
-        return super.onRightclick(tile, player);
+        return wirelessUpgrade.onRightclick(this, tile, player, supportsWirelessUpgrade())
+            || super.onRightclick(tile, player);
     }
 
     @Override

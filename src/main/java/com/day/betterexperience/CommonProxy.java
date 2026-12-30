@@ -1,5 +1,6 @@
 package com.day.betterexperience;
 
+import com.day.betterexperience.common.item.WirelessUpgradeChip;
 import com.day.betterexperience.registry.MachineLoader;
 import com.day.betterexperience.registry.RecipesLoader;
 
@@ -8,6 +9,7 @@ import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public class CommonProxy {
 
@@ -15,6 +17,7 @@ public class CommonProxy {
     // GameRegistry." (Remove if not needed)
     public void preInit(FMLPreInitializationEvent event) {
         Config.synchronizeConfiguration();
+        GameRegistry.registerItem(new WirelessUpgradeChip(), WirelessUpgradeChip.ID);
         BetterGTExperience.LOG.info(Config.general.greeting);
     }
 

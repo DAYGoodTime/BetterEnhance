@@ -307,7 +307,7 @@ public class BetterTSTDSPLauncher extends BGTEMultiblockBase<BetterTSTDSPLaunche
         }
         if (parallel == 0) return CheckRecipeResultRegistry.NO_RECIPE;
 
-        if (wirelessMode) {
+        if (wirelessMode || hasWirelessUpgrade()) {
             UUID owner = getBaseMetaTileEntity().getOwnerUuid();
             // TST charges the unaccelerated recipe energy in wireless mode.
             long energyPerLaunch = recipeEUt * recipeTicks;

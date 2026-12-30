@@ -70,14 +70,14 @@ public class FixedDistillationTower extends BGTEMultiblockBase<FixedDistillation
     // spotless:off
     private static final IStructureDefinition<FixedDistillationTower> STRUCTURE = StructureDefinition
         .<FixedDistillationTower>builder()
-        .addShape(TOWER, transpose(new String[][] {
-            { "CCC", "CCC", "CCC" },
-            { "CCC", "C-C", "CCC" },
-            { "CCC", "C-C", "CCC" },
-            { "CCC", "C-C", "CCC" },
-            { "CCC", "C-C", "CCC" },
-            { "CCC", "C-C", "CCC" },
-            { "C~C", "CCC", "CCC" },
+        .addShape(TOWER, transpose(new String[][]{
+            {"CCC", "CCC", "CCC"},
+            {"CCC", "C-C", "CCC"},
+            {"CCC", "C-C", "CCC"},
+            {"CCC", "C-C", "CCC"},
+            {"CCC", "C-C", "CCC"},
+            {"CCC", "C-C", "CCC"},
+            {"C~C", "CCC", "CCC"},
         }))
         .addElement(
             'C',
@@ -160,18 +160,7 @@ public class FixedDistillationTower extends BGTEMultiblockBase<FixedDistillation
     @Override
     public int getMaxParallelRecipes() {
         // GT's voltage tier starts at zero (ULV) and tops out at 15.
-        return Math.max(MIN_PARALLEL, (1 << (PARALLEL_BITS_PER_TIER * getSupplyTier())) - PARALLEL_OFFSET);
-    }
-
-    private int getSupplyTier() {
-        long highestVoltage = 0;
-        for (var hatch : getExoticAndNormalEnergyHatchList()) {
-            highestVoltage = Math.max(
-                highestVoltage,
-                hatch.getBaseMetaTileEntity()
-                    .getInputVoltage());
-        }
-        return GTUtility.getTier(highestVoltage);
+        return Math.max(MIN_PARALLEL, (1 << (PARALLEL_BITS_PER_TIER * getMaxInputVoltage())) - PARALLEL_OFFSET);
     }
 
     @Override
@@ -252,7 +241,7 @@ public class FixedDistillationTower extends BGTEMultiblockBase<FixedDistillation
 
     @Override
     public void onScrewdriverRightClick(ForgeDirection side, EntityPlayer player, float x, float y, float z,
-        ItemStack tool) {
+                                        ItemStack tool) {
         setMachineMode(nextMachineMode());
         GTUtility.sendChatTrans(player, "GT5U.MULTI_MACHINE_CHANGE", new ChatComponentTranslation(getMachineModeKey()));
     }
@@ -271,9 +260,9 @@ public class FixedDistillationTower extends BGTEMultiblockBase<FixedDistillation
 
     @Override
     public ITexture[] getTexture(IGregTechTileEntity tile, ForgeDirection side, ForgeDirection facing, int colorIndex,
-        boolean active, boolean redstone) {
-        if (side != facing) return new ITexture[] { getCasingTexture() };
-        return new ITexture[] { getCasingTexture(), TextureFactory.builder()
+                                 boolean active, boolean redstone) {
+        if (side != facing) return new ITexture[]{getCasingTexture()};
+        return new ITexture[]{getCasingTexture(), TextureFactory.builder()
             .addIcon(
                 active ? BlockIcons.OVERLAY_FRONT_DISTILLATION_TOWER_ACTIVE
                     : BlockIcons.OVERLAY_FRONT_DISTILLATION_TOWER)
@@ -285,7 +274,7 @@ public class FixedDistillationTower extends BGTEMultiblockBase<FixedDistillation
                         : BlockIcons.OVERLAY_FRONT_DISTILLATION_TOWER_GLOW)
                 .extFacing()
                 .glow()
-                .build() };
+                .build()};
     }
 
     @Override
