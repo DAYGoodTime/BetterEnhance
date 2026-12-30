@@ -24,7 +24,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import org.apache.commons.lang3.tuple.Pair;
 
 import com.day.betterexperience.common.machine.multiblock.base.BGTEMultiblockBase;
-import com.day.betterexperience.common.recipe.LatexRecipes;
+import com.day.betterexperience.common.recipes.LatexRecipes;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;

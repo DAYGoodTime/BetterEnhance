@@ -10,7 +10,7 @@ import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.day.betterexperience.client.gui.SteamLatexGui;
-import com.day.betterexperience.common.recipe.LatexRecipes;
+import com.day.betterexperience.common.recipes.LatexRecipes;
 
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.TieredVariant;

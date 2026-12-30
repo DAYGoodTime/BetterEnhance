@@ -43,8 +43,7 @@ dependencies {
         attachManifestVersionToJar = true
     }
 
-    // GTNH：本项目直接引用的类型，编译和运行都需要。
-    // UniMixins 由 GTNH convention 的 usesMixins 提供。
+    // 直接引用的类型，编译和运行都需要。
     implementation(gtnhDev("AE2FluidCraft-Rework"))
     implementation(gtnhDev("Applied-Energistics-2-Unofficial"))
     implementation(gtnhDev("GT5-Unofficial"))
@@ -59,7 +58,7 @@ dependencies {
     // 可选 Crops NH 集成：工业繁殖场使用其种子、工具和流体。
     devOnlyNonPublishable(gtnhDev("CropsNH"))
 
-    // GTNH：开发整合包内容、配方材料和传递兼容，不发布为本项目依赖。
+    // 运行时依赖，在开发环境下可以调整需要加载的mod
     runtimeOnlyNonPublishable(gtnhDev("Angelica"))
     runtimeOnlyNonPublishable(gtnhDev("AppleCore"))
     runtimeOnlyNonPublishable(gtnhDev("Avaritia"))

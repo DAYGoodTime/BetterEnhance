@@ -36,111 +36,116 @@ import gregtech.api.util.GlassTier;
 
 public class MachineLoader {
 
-    public static final int STARTER_ID = 32200;
+    private static final String[] CELL_DESTROYER_ROMAN_TIERS = { "I", "II", "III", "IV" };
 
     public static void register() {
-        int id = STARTER_ID;
         if (Loader.isModLoaded("TwistSpaceTechnology")) {
-            registerTSTMachines(id);
+            registerTSTMachines();
         }
-        id += 4;
         // SteamIndustrialElectrolyzer
         BGEMachineList.SteamIndustrialElectrolyzer.set(
             new SteamIndustrialElectrolyzer(
-                id++,
+                BGEMachineId.STEAM_INDUSTRIAL_ELECTROLYZER.getId(),
                 "betterexperience.steam_industrial_electrolyzer",
                 StatCollector.translateToLocal("betterexperience.machine.steam_industrial_electrolyzer.name"))
                     .getStackForm(1));
         // Latex
         BGEMachineList.LatexBronze.set(
             new SteamLatexBronze(
-                id++,
+                BGEMachineId.LATEX_BRONZE.getId(),
                 "betterexperience.latex.bronze",
                 StatCollector.translateToLocal("betterexperience.machine.latex.bronze.name")).getStackForm(1));
         BGEMachineList.LatexSteel.set(
             new SteamLatexSteel(
-                id++,
+                BGEMachineId.LATEX_STEEL.getId(),
                 "betterexperience.latex.steel",
                 StatCollector.translateToLocal("betterexperience.machine.latex.steel.name")).getStackForm(1));
-        BGEMachineList[] electricLatex = { BGEMachineList.LatexLV, BGEMachineList.LatexMV, BGEMachineList.LatexHV,
-            BGEMachineList.LatexEV, BGEMachineList.LatexIV, BGEMachineList.LatexLuV, BGEMachineList.LatexZPM,
-            BGEMachineList.LatexUV, BGEMachineList.LatexUHV, BGEMachineList.LatexUEV };
-        for (int tier = 1; tier <= electricLatex.length; tier++) {
-            String tierName = GTValues.VN[tier];
-            electricLatex[tier - 1].set(
-                new ElectricLatex(
-                    id++,
-                    "betterexperience.latex." + tierName,
-                    StatCollector.translateToLocal("betterexperience.machine.latex.electric." + tier + ".name"),
-                    tier).getStackForm(1));
-        }
+        registerElectricLatex(BGEMachineList.LatexLV, BGEMachineId.LATEX_LV, VoltageIndex.LV);
+        registerElectricLatex(BGEMachineList.LatexMV, BGEMachineId.LATEX_MV, VoltageIndex.MV);
+        registerElectricLatex(BGEMachineList.LatexHV, BGEMachineId.LATEX_HV, VoltageIndex.HV);
+        registerElectricLatex(BGEMachineList.LatexEV, BGEMachineId.LATEX_EV, VoltageIndex.EV);
+        registerElectricLatex(BGEMachineList.LatexIV, BGEMachineId.LATEX_IV, VoltageIndex.IV);
+        registerElectricLatex(BGEMachineList.LatexLuV, BGEMachineId.LATEX_LUV, VoltageIndex.LuV);
+        registerElectricLatex(BGEMachineList.LatexZPM, BGEMachineId.LATEX_ZPM, VoltageIndex.ZPM);
+        registerElectricLatex(BGEMachineList.LatexUV, BGEMachineId.LATEX_UV, VoltageIndex.UV);
+        registerElectricLatex(BGEMachineList.LatexUHV, BGEMachineId.LATEX_UHV, VoltageIndex.UHV);
+        registerElectricLatex(BGEMachineList.LatexUEV, BGEMachineId.LATEX_UEV, VoltageIndex.UEV);
         // Electrolyzers
-        BGEMachineList[] cellDestroyerElectrolyzers = { BGEMachineList.CellDestroyerElectrolyzerLV,
-            BGEMachineList.CellDestroyerElectrolyzerMV, BGEMachineList.CellDestroyerElectrolyzerHV,
-            BGEMachineList.CellDestroyerElectrolyzerEV };
-        String[] cellDestroyerRomanTiers = { "I", "II", "III", "IV" };
-        for (int tier = 1; tier <= cellDestroyerElectrolyzers.length; tier++) {
-            String tierName = GTValues.VN[tier];
-            cellDestroyerElectrolyzers[tier - 1].set(
-                new CellDestroyerElectrolyzer(
-                    id++,
-                    "betterexperience.cell_destroyer_electrolyzer." + tierName,
-                    StatCollector.translateToLocal("betterexperience.machine.cell_destroyer_electrolyzer.name") + " "
-                        + cellDestroyerRomanTiers[tier - 1],
-                    tier).getStackForm(1));
-        }
+        registerCellDestroyerElectrolyzer(
+            BGEMachineList.CellDestroyerElectrolyzerLV,
+            BGEMachineId.CELL_DESTROYER_ELECTROLYZER_LV,
+            VoltageIndex.LV);
+        registerCellDestroyerElectrolyzer(
+            BGEMachineList.CellDestroyerElectrolyzerMV,
+            BGEMachineId.CELL_DESTROYER_ELECTROLYZER_MV,
+            VoltageIndex.MV);
+        registerCellDestroyerElectrolyzer(
+            BGEMachineList.CellDestroyerElectrolyzerHV,
+            BGEMachineId.CELL_DESTROYER_ELECTROLYZER_HV,
+            VoltageIndex.HV);
+        registerCellDestroyerElectrolyzer(
+            BGEMachineList.CellDestroyerElectrolyzerEV,
+            BGEMachineId.CELL_DESTROYER_ELECTROLYZER_EV,
+            VoltageIndex.EV);
         // MeOutputHatch
         BGEMachineList.MEOutputAssembly.set(
             new MEOutputAssembly(
-                id++,
+                BGEMachineId.ME_OUTPUT_ASSEMBLY.getId(),
                 "betterexperience.me_output_assembly",
                 StatCollector.translateToLocal("betterexperience.machine.me_output_assembly.name")).getStackForm(1));
         // Mixer
         BGEMachineList.CellDestroyerMixerBronze.set(
             new SteamCellDestroyerMixer(
-                id++,
+                BGEMachineId.CELL_DESTROYER_MIXER_BRONZE.getId(),
                 "betterexperience.cell_destroyer_mixer.bronze",
                 StatCollector.translateToLocal("betterexperience.machine.cell_destroyer_mixer.bronze.name"),
                 false).getStackForm(1));
         BGEMachineList.CellDestroyerMixerSteel.set(
             new SteamCellDestroyerMixer(
-                id++,
+                BGEMachineId.CELL_DESTROYER_MIXER_STEEL.getId(),
                 "betterexperience.cell_destroyer_mixer.steel",
                 StatCollector.translateToLocal("betterexperience.machine.cell_destroyer_mixer.steel.name"),
                 true).getStackForm(1));
-        BGEMachineList[] mixers = { BGEMachineList.CellDestroyerMixerLV, BGEMachineList.CellDestroyerMixerMV,
-            BGEMachineList.CellDestroyerMixerHV, BGEMachineList.CellDestroyerMixerEV };
-        for (int tier = 1; tier <= mixers.length; tier++) {
-            mixers[tier - 1].set(
-                new CellDestroyerMixer(
-                    id++,
-                    "betterexperience.cell_destroyer_mixer." + GTValues.VN[tier],
-                    StatCollector.translateToLocal("betterexperience.machine.cell_destroyer_mixer.name") + " "
-                        + cellDestroyerRomanTiers[tier - 1],
-                    tier).getStackForm(1));
-        }
+        registerCellDestroyerMixer(
+            BGEMachineList.CellDestroyerMixerLV,
+            BGEMachineId.CELL_DESTROYER_MIXER_LV,
+            VoltageIndex.LV);
+        registerCellDestroyerMixer(
+            BGEMachineList.CellDestroyerMixerMV,
+            BGEMachineId.CELL_DESTROYER_MIXER_MV,
+            VoltageIndex.MV);
+        registerCellDestroyerMixer(
+            BGEMachineList.CellDestroyerMixerHV,
+            BGEMachineId.CELL_DESTROYER_MIXER_HV,
+            VoltageIndex.HV);
+        registerCellDestroyerMixer(
+            BGEMachineList.CellDestroyerMixerEV,
+            BGEMachineId.CELL_DESTROYER_MIXER_EV,
+            VoltageIndex.EV);
         // LargeSteamHatch
         BGEMachineList.LargeSteamHatch.set(
             new LargeSteamHatch(
-                id++,
+                BGEMachineId.LARGE_STEAM_HATCH.getId(),
                 "betterexperience.large_steam_hatch",
                 StatCollector.translateToLocal("betterexperience.machine.large_steam_hatch.name")).getStackForm(1));
+        // FixedDistillationTower
         BGEMachineList.FixedDistillationTower.set(
             new FixedDistillationTower(
-                id++,
+                BGEMachineId.FIXED_DISTILLATION_TOWER.getId(),
                 "betterexperience.fixed_distillation_tower",
                 StatCollector.translateToLocal("betterexperience.machine.fixed_distillation_tower.name"))
                     .getStackForm(1));
         // ConfigurableWirelessEnergyHatch
         BGEMachineList.ConfigurableWirelessEnergyHatch.set(
             new ConfigurableWirelessEnergyHatch(
-                id++,
+                BGEMachineId.CONFIGURABLE_WIRELESS_ENERGY_HATCH.getId(),
                 "betterexperience.configurable_wireless_energy_hatch",
                 StatCollector.translateToLocal("betterexperience.machine.configurable_wireless_energy_hatch.name"))
                     .getStackForm(1));
+        // MegaLatex
         BGEMachineList.MegaLatex.set(
             new MegaLatex(
-                id++,
+                BGEMachineId.MEGA_LATEX.getId(),
                 "betterexperience.mega_latex",
                 StatCollector.translateToLocal("betterexperience.machine.mega_latex.name")).getStackForm(1));
         // Max Tier Glass
@@ -152,22 +157,50 @@ public class MachineLoader {
         if (Mods.Chisel.isModLoaded()) {
             BGEMachineList.MegaIndustrialChisel.set(
                 new MegaIndustrialChisel(
-                    id,
+                    BGEMachineId.MEGA_INDUSTRIAL_CHISEL.getId(),
                     "betterexperience.mega_industrial_chisel",
                     StatCollector.translateToLocal("betterexperience.machine.mega_industrial_chisel.name"))
                         .getStackForm(1));
         }
-        id++;
         if (Loader.isModLoaded("cropsnh")) {
-            registerCropsNHMachines(id);
+            registerCropsNHMachines();
         }
     }
 
+    private static void registerElectricLatex(BGEMachineList item, BGEMachineId machineId, int tier) {
+        item.set(
+            new ElectricLatex(
+                machineId.getId(),
+                "betterexperience.latex." + GTValues.VN[tier],
+                StatCollector.translateToLocal("betterexperience.machine.latex.electric." + tier + ".name"),
+                tier).getStackForm(1));
+    }
+
+    private static void registerCellDestroyerElectrolyzer(BGEMachineList item, BGEMachineId machineId, int tier) {
+        item.set(
+            new CellDestroyerElectrolyzer(
+                machineId.getId(),
+                "betterexperience.cell_destroyer_electrolyzer." + GTValues.VN[tier],
+                StatCollector.translateToLocal("betterexperience.machine.cell_destroyer_electrolyzer.name") + " "
+                    + CELL_DESTROYER_ROMAN_TIERS[tier - 1],
+                tier).getStackForm(1));
+    }
+
+    private static void registerCellDestroyerMixer(BGEMachineList item, BGEMachineId machineId, int tier) {
+        item.set(
+            new CellDestroyerMixer(
+                machineId.getId(),
+                "betterexperience.cell_destroyer_mixer." + GTValues.VN[tier],
+                StatCollector.translateToLocal("betterexperience.machine.cell_destroyer_mixer.name") + " "
+                    + CELL_DESTROYER_ROMAN_TIERS[tier - 1],
+                tier).getStackForm(1));
+    }
+
     @Optional.Method(modid = "cropsnh")
-    private static void registerCropsNHMachines(int id) {
+    private static void registerCropsNHMachines() {
         BGEMachineList.IndustrialBreedingFarm.set(
             new IndustrialBreedingFarm(
-                id,
+                BGEMachineId.INDUSTRIAL_BREEDING_FARM.getId(),
                 "betterexperience.industrial_breeding_farm",
                 StatCollector.translateToLocal("betterexperience.machine.industrial_breeding_farm.name"))
                     .getStackForm(1));
@@ -181,26 +214,26 @@ public class MachineLoader {
     }
 
     @Optional.Method(modid = "TwistSpaceTechnology")
-    private static void registerTSTMachines(int id) {
+    private static void registerTSTMachines() {
         BGEMachineList.BetterTSTNetherInterface.set(
             new BetterTSTNetherInterface(
-                id++,
+                BGEMachineId.BETTER_TST_NETHER_INTERFACE.getId(),
                 "betterexperience.nether_interface",
                 StatCollector.translateToLocal("betterexperience.machine.nether_interface.name")).getStackForm(1));
         BGEMachineList.BetterTSTPreciseHighEnergyPhotonicQuantumMaster.set(
             new BetterTSTPreciseHighEnergyPhotonicQuantumMaster(
-                id++,
+                BGEMachineId.BETTER_TST_PRECISE_HIGH_ENERGY_PHOTONIC_QUANTUM_MASTER.getId(),
                 "betterexperience.photonic_quantum_master",
                 StatCollector.translateToLocal("betterexperience.machine.photonic_quantum_master.name"))
                     .getStackForm(1));
         BGEMachineList.BetterTSTDSPLauncher.set(
             new BetterTSTDSPLauncher(
-                id++,
+                BGEMachineId.BETTER_TST_DSP_LAUNCHER.getId(),
                 "betterexperience.dsp_launcher",
                 StatCollector.translateToLocal("betterexperience.machine.dsp_launcher.name")).getStackForm(1));
         BGEMachineList.BetterTSTDSPReceiver.set(
             new BetterTSTDSPReceiver(
-                id,
+                BGEMachineId.BETTER_TST_DSP_RECEIVER.getId(),
                 "betterexperience.dsp_receiver",
                 StatCollector.translateToLocal("betterexperience.machine.dsp_receiver.name")).getStackForm(1));
     }

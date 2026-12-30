@@ -1,4 +1,4 @@
-package com.day.betterexperience.common.recipe;
+package com.day.betterexperience.common.recipes;
 
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;

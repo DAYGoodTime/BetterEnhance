@@ -1,4 +1,4 @@
-package com.day.betterexperience.common.recipe;
+package com.day.betterexperience.common.recipes;
 
 import static gregtech.api.enums.TierEU.RECIPE_HV;
 import static gregtech.api.enums.TierEU.RECIPE_LuV;
@@ -52,8 +52,13 @@ public final class CraftingRecipe implements ModRecipeLoader {
         if (Loader.isModLoaded("TwistSpaceTechnology")) {
             registerTSTRecipes();
         }
+        // Loaded with CorpsNH
         if (BGEMachineList.IndustrialBreedingFarm.isRegistered()) {
             registerIndustrialBreedingFarmRecipe();
+        }
+        // Loaded with Chisel
+        if (BGEMachineList.MegaIndustrialChisel.isRegistered()) {
+            registerMegaIndustrialChiselRecipe();
         }
         // Steam Industrial Electrolyzer
         GTModHandler.addCraftingRecipe(
@@ -137,13 +142,54 @@ public final class CraftingRecipe implements ModRecipeLoader {
                 ItemList.Machine_EV_Electrolyzer, 'C', OrePrefixes.circuit.get(Materials.EV), 'W',
                 OrePrefixes.cableGt16.get(Materials.Aluminium) });
         registerLatexRecipes();
-        registerMegaLatexRecipe();
-        if (BGEMachineList.MegaIndustrialChisel.isRegistered()) {
-            registerMegaIndustrialChiselRecipe();
-        }
-        registerMEOutputAssemblyRecipe();
-        registerFixedDistillationTowerRecipe();
-        registerConfigurableWirelessEnergyHatchRecipe();
+        // MegaLatex
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.LATEX.get(3),
+                BGEMachineList.LatexIV.get(12),
+                ItemList.Electric_Pump_LuV.get(6),
+                ItemList.Conveyor_Module_LuV.get(3),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.ZPM, 6))
+            .itemOutputs(BGEMachineList.MegaLatex.get(1))
+            .fluidInputs(Materials.Polybenzimidazole.getMolten(24 * INGOTS))
+            .duration(60 * SECONDS)
+            .eut(RECIPE_LuV)
+            .addTo(RecipeMaps.assemblerRecipes);
+        // MeOutputHatch
+        GTValues.RA.stdBuilder()
+            .itemInputs(ItemList.Hatch_Output_Bus_ME.get(1), ItemList.Hatch_Output_ME.get(1))
+            .fluidInputs(Materials.GlueAdvanced.getFluid(5_000))
+            .itemOutputs(BGEMachineList.MEOutputAssembly.get(1))
+            .duration(20 * SECONDS)
+            .eut(RECIPE_HV)
+            .metadata(INHERIT_OUTPUT_CAPACITIES, true)
+            .noBuffer()
+            .addTo(RecipeMaps.assemblerRecipes);
+        MEOutputAssemblyUpgradeRecipe.registerRecipes();
+        // FixedDistillationTower
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Distillation_Tower.get(1),
+                ItemList.Electric_Pump_IV.get(8),
+                GTOreDictUnificator.get(OrePrefixes.circuit.get(Materials.LuV), 2))
+            .itemOutputs(BGEMachineList.FixedDistillationTower.get(1))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(576))
+            .duration(30 * SECONDS)
+            .eut(RECIPE_LuV)
+            .addTo(RecipeMaps.assemblerRecipes);
+        // ConfigurableEnergyHatch
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Hatch_AutoMaintenance.get(64),
+                ItemList.Field_Generator_UEV.get(4),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.UIV, 8),
+                ItemList.Casing_UEV.get(1),
+                ItemList.Cover_Screen.get(2),
+                GTUtility.getIntegratedCircuit(2))
+            .itemOutputs(BGEMachineList.ConfigurableWirelessEnergyHatch.get(1))
+            .duration(30 * SECONDS)
+            .eut(RECIPE_UEV)
+            .addTo(RecipeMaps.assemblerRecipes);
         MaxGlassRecipe.register();
     }
 
@@ -248,22 +294,7 @@ public final class CraftingRecipe implements ModRecipeLoader {
                 GTOreDictUnificator.get(OrePrefixes.plateDense, Materials.Polybenzimidazole, 1), 'P',
                 ItemList.Electric_Pump_UEV, 'C', OrePrefixes.circuit.get(Materials.UEV), 'M', ItemList.Casing_UEV });
     }
-
-    private static void registerMegaLatexRecipe() {
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                ItemList.LATEX.get(3),
-                BGEMachineList.LatexIV.get(12),
-                ItemList.Electric_Pump_LuV.get(6),
-                ItemList.Conveyor_Module_LuV.get(3),
-                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.ZPM, 6))
-            .itemOutputs(BGEMachineList.MegaLatex.get(1))
-            .fluidInputs(Materials.Polybenzimidazole.getMolten(24 * INGOTS))
-            .duration(60 * SECONDS)
-            .eut(RECIPE_LuV)
-            .addTo(RecipeMaps.assemblerRecipes);
-    }
-
+    @Optional.Method(modid = "chisel")
     private static void registerMegaIndustrialChiselRecipe() {
         GTValues.RA.stdBuilder()
             .itemInputs(
@@ -278,47 +309,6 @@ public final class CraftingRecipe implements ModRecipeLoader {
             .duration(60 * SECONDS)
             .eut(RECIPE_LuV)
             .addTo(RecipeMaps.assemblerRecipes);
-    }
-
-    private static void registerFixedDistillationTowerRecipe() {
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                ItemList.Distillation_Tower.get(1),
-                ItemList.Electric_Pump_LuV.get(8),
-                GTOreDictUnificator.get(OrePrefixes.circuit.get(Materials.ZPM), 2))
-            .itemOutputs(BGEMachineList.FixedDistillationTower.get(1))
-            .fluidInputs(Materials.SolderingAlloy.getMolten(576))
-            .duration(30 * SECONDS)
-            .eut(RECIPE_LuV)
-            .addTo(RecipeMaps.assemblerRecipes);
-    }
-
-    private static void registerConfigurableWirelessEnergyHatchRecipe() {
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                ItemList.Hatch_AutoMaintenance.get(64),
-                ItemList.Field_Generator_UEV.get(4),
-                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.UIV, 8),
-                ItemList.Casing_UEV.get(1),
-                ItemList.Cover_Screen.get(2),
-                GTUtility.getIntegratedCircuit(2))
-            .itemOutputs(BGEMachineList.ConfigurableWirelessEnergyHatch.get(1))
-            .duration(30 * SECONDS)
-            .eut(RECIPE_UEV)
-            .addTo(RecipeMaps.assemblerRecipes);
-    }
-
-    private static void registerMEOutputAssemblyRecipe() {
-        GTValues.RA.stdBuilder()
-            .itemInputs(ItemList.Hatch_Output_Bus_ME.get(1), ItemList.Hatch_Output_ME.get(1))
-            .fluidInputs(Materials.GlueAdvanced.getFluid(5_000))
-            .itemOutputs(BGEMachineList.MEOutputAssembly.get(1))
-            .duration(20 * SECONDS)
-            .eut(RECIPE_HV)
-            .metadata(INHERIT_OUTPUT_CAPACITIES, true)
-            .noBuffer()
-            .addTo(RecipeMaps.assemblerRecipes);
-        MEOutputAssemblyUpgradeRecipe.registerRecipes();
     }
 
     /** Copies the input bus and hatch capacities to the ME output assembly. */

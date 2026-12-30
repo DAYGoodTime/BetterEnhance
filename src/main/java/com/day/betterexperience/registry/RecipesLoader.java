@@ -2,8 +2,8 @@ package com.day.betterexperience.registry;
 
 import com.day.betterexperience.BetterGTExperience;
 import com.day.betterexperience.api.ModRecipeLoader;
-import com.day.betterexperience.common.recipe.CraftingRecipe;
-import com.day.betterexperience.common.recipe.LatexRecipes;
+import com.day.betterexperience.common.recipes.CraftingRecipe;
+import com.day.betterexperience.common.recipes.LatexRecipes;
 
 public final class RecipesLoader {
 

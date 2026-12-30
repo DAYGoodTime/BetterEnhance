@@ -5,7 +5,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-import com.day.betterexperience.common.recipe.CraftingRecipe;
+import com.day.betterexperience.common.recipes.CraftingRecipe;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 

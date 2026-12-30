@@ -6,7 +6,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.cleanroommc.modularui.api.drawable.IDrawable;
 import com.day.betterexperience.BetterGTExperience;
-import com.day.betterexperience.common.recipe.LatexRecipes;
+import com.day.betterexperience.common.recipes.LatexRecipes;
 
 import gregtech.api.enums.Textures;
 import gregtech.api.enums.TieredVariant;

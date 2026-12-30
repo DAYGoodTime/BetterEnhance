@@ -1,7 +1,7 @@
 package com.day.betterexperience.common.machine.singleblock;
 
 import com.cleanroommc.modularui.api.drawable.IDrawable;
-import com.day.betterexperience.common.recipe.LatexRecipes;
+import com.day.betterexperience.common.recipes.LatexRecipes;
 
 import gregtech.api.enums.SoundResource;
 import gregtech.api.interfaces.ITexture;

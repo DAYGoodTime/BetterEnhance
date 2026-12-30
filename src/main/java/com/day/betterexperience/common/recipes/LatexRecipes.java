@@ -1,4 +1,4 @@
-package com.day.betterexperience.common.recipe;
+package com.day.betterexperience.common.recipes;
 
 import java.util.ArrayList;
 import java.util.Arrays;
